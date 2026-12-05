@@ -63,17 +63,70 @@
         {
           "@type": "AdministrativeArea",
           "name": "Montgomery County, Pennsylvania"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Chester County, Pennsylvania"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Delaware County, Pennsylvania"
+        },
+        {
+          "@type": "State",
+          "name": "New Jersey"
+        },
+        {
+          "@type": "State",
+          "name": "Delaware"
+        },
+        {
+          "@type": "State",
+          "name": "Maryland"
         }
       ],
-      "offers": {
-        "@type": "Offer",
-        "priceCurrency": "USD",
-        "priceSpecification": {
-          "@type": "PriceSpecification",
-          "minPrice": 230,
-          "priceCurrency": "USD"
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Essential Scan",
+          "description": "Matterport 3D tour, exterior 360° shots, 90-day hosting, 24–48 hr delivery. Properties up to 8,000 sq ft; larger properties are quoted individually.",
+          "url": "https://mediamansion.com/matterport-3d-tours-philadelphia/#pricing",
+          "priceCurrency": "USD",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 230,
+            "maxPrice": 700,
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Premier Combo",
+          "description": "35 listing photos, measured floor plan, Matterport 3D tour + exterior 360° shots, single-property website, 48 hr delivery. Properties up to 8,000 sq ft; larger properties are quoted individually.",
+          "url": "https://mediamansion.com/matterport-3d-tours-philadelphia/#pricing",
+          "priceCurrency": "USD",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 360,
+            "maxPrice": 790,
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Deluxe Bundle",
+          "description": "Everything in Premier Combo plus a social media kit, 2 virtual dusk photos and 1 vertical walkthrough reel, 48 hr delivery. Properties up to 8,000 sq ft; larger properties are quoted individually.",
+          "url": "https://mediamansion.com/matterport-3d-tours-philadelphia/#pricing",
+          "priceCurrency": "USD",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 590,
+            "maxPrice": 1030,
+            "priceCurrency": "USD"
+          }
         }
-      }
+      ],
+      "url": "https://mediamansion.com/matterport-3d-tours-philadelphia/"
     },
     {
       "@type": "WebPage",
@@ -320,9 +373,9 @@
         <img width="320" height="155" src="/img/logo-media-mansion-header.webp" alt="Media Mansion — real estate media, Philadelphia PA">
       </picture>
     </a>
-    <nav class="links" id="links" aria-label="Main"><a href="/#services">Services</a><a href="/matterport-3d-tours-philadelphia/" aria-current="page">3D Tours</a><a href="/#portfolio">Portfolio</a><a href="/guides/">Guides</a><a href="/quote/">Instant Quote</a><a href="/#contact">Contact</a><a class="book-m" href="/booking/">Book a shoot</a></nav>
+    <nav class="links" id="links" aria-label="Main"><a href="/#services">Services</a><a href="/matterport-3d-tours-philadelphia/" aria-current="page">3D Tours</a><a href="/#portfolio">Portfolio</a><a href="/guides/">Guides</a><a href="/quote/">Instant Quote</a><a href="/#contact">Contact</a><a class="book-m" href="/booking/">Book a scan</a></nav>
     <div class="nav-right">
-      <a class="btn" href="/booking/">Book a shoot</a>
+      <a class="btn" href="/booking/">Book a scan</a>
       <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">&#9776;</button>
     </div>
   </div>
@@ -349,7 +402,7 @@
       <div class="prose">
         <h2>A walkable 3D copy of the property</h2>
         <p>Media Mansion is a Philadelphia real estate media company. We scan properties with a Matterport Pro3 and turn each scan into a 3D tour that people can explore from a link on their phone or computer. Visitors can walk room to room, switch to a dollhouse view to see the whole layout, and check the floor plan.</p>
-        <p>Agents use tours to get listings in front of remote buyers. Owners and contractors use them to plan renovations. Property managers, adjusters and local businesses use them to show or document a space without anyone having to be there.</p>
+        <p>Agents use tours to get listings in front of remote buyers, often alongside <a href="/real-estate-photography-philadelphia/">real estate photography</a>. Owners, contractors and architects use them to plan renovations and record <a href="/matterport-existing-conditions-philadelphia/">existing conditions</a>. Property managers, adjusters and local businesses use them to show or document a space without anyone having to be there.</p>
       </div>
       <a class="thumb" href="https://discover.matterport.com/space/ZdSGdvSfuin" target="_blank" rel="noopener" aria-label="Open the sample Matterport tour in a new tab">
         <img width="1280" height="720" src="/img/poster-matterport-3d-tour-loop.webp" alt="Dollhouse view of a Matterport 3D tour of a Philadelphia-area home" loading="lazy">
@@ -376,7 +429,7 @@
         <ul class="ticks">
           <li>Measured floor plan</li>
           <li>Listing photos, walkthrough reels and a single-property website</li>
-          <li>Technical files for architects, designers and adjusters (MatterPak, E57, CAD, BIM, Xactimate sketch)</li>
+          <li>Technical files for architects, designers and adjusters (<a href="/matterport-cad-bim-files/">MatterPak, E57, CAD, BIM, Xactimate sketch</a>)</li>
           <li>Still frames pulled from the scan, on request</li>
         </ul></div>
     </div>
@@ -397,7 +450,7 @@
       <thead><tr><th scope="col">Add-on</th><th scope="col">What it is</th><th scope="col">Price</th><th scope="col">Turnaround</th></tr></thead>
       <tbody><tr><td><b>Measured floor plan</b></td><td>Professional measured plan of the property.</td><td class="price">$40</td><td>24–48 hrs</td></tr><tr><td><b>Property Intelligence Report</b></td><td>Automated MLS-ready measurement and room-by-room report from your scan.</td><td class="price">$40</td><td>Within 1 business day of processing</td></tr><tr><td><b>MatterPak bundle</b></td><td>Textured mesh, point cloud, and floor/ceiling plan images for outside 3D or CAD software.</td><td class="price">$80</td><td>1–2 business days</td></tr><tr><td><b>E57 point cloud export</b></td><td>High-density raw point cloud for professional CAD/BIM software (Revit, AutoCAD, ReCap).</td><td class="price">$160</td><td>1–2 business days</td></tr><tr><td><b>CAD file (DWG/DXF)</b></td><td>2D CAD floor plan file, ready for architects and designers.</td><td class="price">From $180</td><td>3–5 business days; longer for complex properties</td></tr><tr><td><b>BIM file (Revit/IFC)</b></td><td>Building Information Model for renovation, design or construction planning.</td><td class="price">From $300</td><td>2–7 business days; 1–2 weeks for large or complex properties</td></tr><tr><td><b>TruePlan (Xactimate sketch file)</b></td><td>Insurance and restoration-ready .SKX sketch file, compatible with Xactimate.</td><td class="price">From $140</td><td>2–3 business days; up to a week for complex properties</td></tr></tbody>
     </table></div>
-    <p class="note">Prices cover the total square footage scanned, including unfinished spaces, porches and balconies where applicable. Sales tax is calculated on your invoice. Travel is included within 50 miles of ZIP 19144, then $1.25 per one-way mile. Technical files are ordered per project after your scan and are not part of the standard 24&ndash;48 hour delivery window. Want to see your own number? <a href="/quote/">Use the instant quote</a>.</p>
+    <p class="note">Prices cover the total square footage scanned, including unfinished spaces, porches and balconies where applicable. Sales tax is calculated on your invoice. Travel is included within 50 miles of ZIP 19144, then $1.25 per one-way mile. Technical files are ordered per project after your scan and are not part of the standard 24&ndash;48 hour delivery window. See <a href="/matterport-cad-bim-files/">CAD, BIM and point cloud files</a> for what each file contains, or <a href="/guides/which-files-do-i-need/">which Matterport files you need</a>. Want to see your own number? <a href="/quote/">Use the instant quote</a>.</p>
   </div>
 </section>
 
@@ -453,36 +506,36 @@
     <h2>Matterport 3D tour FAQ</h2>
     <p class="sub">Pricing, scan day, deliverables and Street View</p>
       <div class="faq-group"><h3>Pricing &amp; booking</h3><div class="faq-list">
-        <details class="faq-item"><summary>How much does a Matterport 3D tour cost in Philadelphia?</summary><div class="faq-a"><p>The Essential Scan (a Matterport 3D tour plus exterior 360° shots) is $230 for properties up to 2,000 sq ft, $340 for 2,001–4,000 sq ft, $490 for 4,001–6,000 sq ft and $700 for 6,001–8,000 sq ft. Larger properties are quoted individually. Floor plans, technical files and bundles are priced in the tables above, or use the <a href="/quote/">instant quote</a> to see your exact price in about 30 seconds.</p></div></details>
-        <details class="faq-item"><summary>Are there any hidden fees?</summary><div class="faq-a"><p>No. Your price is what you see on this page and in the instant quote, plus sales tax (calculated on your invoice), travel beyond 50 miles of our Philadelphia base, and any optional extras you choose, such as holiday dates. The only other charges are fees for changes inside 24 hours of your appointment or for a property we cannot get into, which are listed in the booking terms.</p></div></details>
-        <details class="faq-item"><summary>How do I book, and when do I pay?</summary><div class="faq-a"><p>Build your order in the <a href="/booking/">booking tool</a> in about 3–5 minutes and pick a time. Nothing is charged when you submit. We confirm by email within 12 hours, send your invoice within 24 hours after the appointment, and collect payment before the final files are released.</p></div></details>
-        <details class="faq-item"><summary>Can I set up regular scheduling for several properties?</summary><div class="faq-a"><p>Yes. If you have several listings, units or an ongoing schedule, email <a href="mailto:hello@mediamansion.com">hello@mediamansion.com</a> and we will set up scheduling and delivery that makes booking, billing and turnaround simpler.</p></div></details>
-        <details class="faq-item"><summary>What areas do you serve, and is travel included?</summary><div class="faq-a"><p>We are based in Philadelphia and serve Greater Philadelphia, including the Main Line and Bucks, Montgomery, Chester and Delaware counties, plus New Jersey, Delaware and Maryland. Travel within 50 miles of our Philadelphia base (ZIP 19144) is included. Beyond 50 miles, a travel fee of $1.25 per one-way mile applies, calculated from the address you enter.</p></div></details>
+        <details class="faq-item"><summary><h3 class="faq-q">How much does a Matterport 3D tour cost in Philadelphia?</h3></summary><div class="faq-a"><p>The Essential Scan (a Matterport 3D tour plus exterior 360° shots) is $230 for properties up to 2,000 sq ft, $340 for 2,001–4,000 sq ft, $490 for 4,001–6,000 sq ft and $700 for 6,001–8,000 sq ft. Larger properties are quoted individually. Floor plans, technical files and bundles are priced in the tables above, or use the <a href="/quote/">instant quote</a> to see your exact price in about 30 seconds.</p></div></details>
+        <details class="faq-item"><summary><h3 class="faq-q">Are there any hidden fees?</h3></summary><div class="faq-a"><p>No. Your price is what you see on this page and in the instant quote, plus sales tax (calculated on your invoice), travel beyond 50 miles of our Philadelphia base, and any optional extras you choose, such as holiday dates. The only other charges are fees for changes inside 24 hours of your appointment or for a property we cannot get into, which are listed in the booking terms.</p></div></details>
+        <details class="faq-item"><summary><h3 class="faq-q">How do I book, and when do I pay?</h3></summary><div class="faq-a"><p>Build your order in the <a href="/booking/">booking tool</a> in about 3–5 minutes and pick a time. Nothing is charged when you submit. We confirm by email within 12 hours, send your invoice within 24 hours after the appointment, and collect payment before the final files are released.</p></div></details>
+        <details class="faq-item"><summary><h3 class="faq-q">Can I set up regular scheduling for several properties?</h3></summary><div class="faq-a"><p>Yes. If you have several listings, units or an ongoing schedule, email <a href="mailto:hello@mediamansion.com">hello@mediamansion.com</a> and we will set up scheduling and delivery that makes booking, billing and turnaround simpler.</p></div></details>
+        <details class="faq-item"><summary><h3 class="faq-q">What areas do you serve, and is travel included?</h3></summary><div class="faq-a"><p>We are based in Philadelphia and serve Greater Philadelphia, including the Main Line and Bucks, Montgomery, Chester and Delaware counties, plus New Jersey, Delaware and Maryland. Travel within 50 miles of our Philadelphia base (ZIP 19144) is included. Beyond 50 miles, a travel fee of $1.25 per one-way mile applies, calculated from the address you enter.</p></div></details>
       </div></div>
       <div class="faq-group"><h3>Before the scan</h3><div class="faq-list">
-        <details class="faq-item"><summary>What is a Matterport 3D tour?</summary><div class="faq-a"><p>A Matterport tour is an interactive 3D model of a space. A Matterport Pro3 camera captures panoramic photos and depth measurements from positions throughout the property, and Matterport&rsquo;s software joins them into a walkable tour with a dollhouse view and a floor-plan view. Visitors explore it from a link in any browser, with nothing to install.</p></div></details>
-        <details class="faq-item"><summary>How is a 3D tour different from listing photos?</summary><div class="faq-a"><p>Photos are selected, edited stills that show a property at its best in a feed or MLS gallery. A 3D tour lets people move through the whole space themselves, see how rooms connect and get a feel for scale. Most agents use both, which is why packages such as the Premier Combo include photos, a 3D tour and a floor plan.</p></div></details>
-        <details class="faq-item"><summary>How long does the scan take?</summary><div class="faq-a"><p>The Pro3 captures each scan position in under 20 seconds, but total time depends on how many positions your property needs. Larger homes, more rooms and tighter layouts take longer. Tell us the size and layout when you book and we will give you a realistic estimate.</p></div></details>
-        <details class="faq-item"><summary>Do I need to be there?</summary><div class="faq-a"><p>Not necessarily. When you book, you choose how we get in: a lockbox, a door or keypad code, or someone meeting us at the property. If someone is there during the scan, we ask that people and pets stay out of the room being captured.</p></div></details>
-        <details class="faq-item"><summary>How should I prepare?</summary><div class="faq-a"><p>Tidy up, turn on every light, open interior doors and blinds, put pets away and move cars off the driveway if you want exterior shots. Our free <a href="/guides/before-your-scan-appointment/">prep guide</a> is a one-page checklist that also lists what you can skip.</p></div></details>
-        <details class="faq-item"><summary>Do I need to move furniture or stage the home?</summary><div class="faq-a"><p>No. We scan the space as it is, so show it the way you want buyers or renters to see it. Virtual staging and clutter removal are available for listing photos (not for the 3D tour) when you book.</p></div></details>
-        <details class="faq-item"><summary>Can you scan mirrors, windows and shiny surfaces?</summary><div class="faq-a"><p>We scan them, but mirrors, large glass and very dark or glossy surfaces can look odd in any 3D model because the depth sensor does not read them reliably. If a large mirror or glass wall matters to you, mention it when you book.</p></div></details>
-        <details class="faq-item"><summary>Can you scan outdoors?</summary><div class="faq-a"><p>Yes. The Pro3 works outdoors, including in bright sun, which is how we capture the exterior 360° shots that come with every tour. Interiors go ahead in almost any weather. Heavy rain, strong wind or poor light can delay exterior capture, and if that happens we will reschedule with no fee.</p></div></details>
-        <details class="faq-item"><summary>What if I need to reschedule, or the property is not ready?</summary><div class="faq-a"><p>Please give at least 24 hours&rsquo; notice. A $50 fee applies to cancellations or reschedules inside that window, and if we arrive and the property cannot be accessed or is not ready to photograph. Full details are in the booking terms.</p></div></details>
+        <details class="faq-item"><summary><h3 class="faq-q">What is a Matterport 3D tour?</h3></summary><div class="faq-a"><p>A Matterport tour is an interactive 3D model of a space. A Matterport Pro3 camera captures panoramic photos and depth measurements from positions throughout the property, and Matterport&rsquo;s software joins them into a walkable tour with a dollhouse view and a floor-plan view. Visitors explore it from a link in any browser, with nothing to install.</p></div></details>
+        <details class="faq-item"><summary><h3 class="faq-q">How is a 3D tour different from listing photos?</h3></summary><div class="faq-a"><p>Photos are selected, edited stills that show a property at its best in a feed or MLS gallery. A 3D tour lets people move through the whole space themselves, see how rooms connect and get a feel for scale. Most agents use both, which is why packages such as the Premier Combo include photos, a 3D tour and a floor plan.</p></div></details>
+        <details class="faq-item"><summary><h3 class="faq-q">How long does the scan take?</h3></summary><div class="faq-a"><p>The Pro3 captures each scan position in under 20 seconds, but total time depends on how many positions your property needs. Larger homes, more rooms and tighter layouts take longer. Tell us the size and layout when you book and we will give you a realistic estimate.</p></div></details>
+        <details class="faq-item"><summary><h3 class="faq-q">Do I need to be there?</h3></summary><div class="faq-a"><p>Not necessarily. When you book, you choose how we get in: a lockbox, a door or keypad code, or someone meeting us at the property. If someone is there during the scan, we ask that people and pets stay out of the room being captured.</p></div></details>
+        <details class="faq-item"><summary><h3 class="faq-q">How should I prepare?</h3></summary><div class="faq-a"><p>Tidy up, turn on every light, open interior doors and blinds, put pets away and move cars off the driveway if you want exterior shots. Our free <a href="/guides/before-your-scan-appointment/">prep guide</a> is a one-page checklist that also lists what you can skip.</p></div></details>
+        <details class="faq-item"><summary><h3 class="faq-q">Do I need to move furniture or stage the home?</h3></summary><div class="faq-a"><p>No. We scan the space as it is, so show it the way you want buyers or renters to see it. Virtual staging and clutter removal are available for listing photos (not for the 3D tour) when you book.</p></div></details>
+        <details class="faq-item"><summary><h3 class="faq-q">Can you scan mirrors, windows and shiny surfaces?</h3></summary><div class="faq-a"><p>We scan them, but mirrors, large glass and very dark or glossy surfaces can look odd in any 3D model because the depth sensor does not read them reliably. If a large mirror or glass wall matters to you, mention it when you book.</p></div></details>
+        <details class="faq-item"><summary><h3 class="faq-q">Can you scan outdoors?</h3></summary><div class="faq-a"><p>Yes. The Pro3 works outdoors, including in bright sun, which is how we capture the exterior 360° shots that come with every tour. Interiors go ahead in almost any weather. Heavy rain, strong wind or poor light can delay exterior capture, and if that happens we will reschedule with no fee.</p></div></details>
+        <details class="faq-item"><summary><h3 class="faq-q">What if I need to reschedule, or the property is not ready?</h3></summary><div class="faq-a"><p>Please give at least 24 hours&rsquo; notice. A $50 fee applies to cancellations or reschedules inside that window, and if we arrive and the property cannot be accessed or is not ready to photograph. Full details are in the booking terms.</p></div></details>
       </div></div>
       <div class="faq-group"><h3>Deliverables &amp; your tour</h3><div class="faq-list">
-        <details class="faq-item"><summary>What do I get after the scan?</summary><div class="faq-a"><p>A shareable tour link and exterior 360° shots, delivered within 24 to 48 hours. You can add a measured floor plan ($40) and, if your designer, architect or adjuster needs them, technical files such as MatterPak, E57 point cloud, CAD, BIM or Xactimate TruePlan sketch files. Still frames pulled from the scan are available on request.</p></div></details>
-        <details class="faq-item"><summary>How do I share or embed my tour?</summary><div class="faq-a"><p>You receive a link that opens on desktop and mobile with no app. Add it to your MLS virtual tour field, listing website, emails or social posts, or embed it on a website. How a tour appears on a particular MLS or listing site depends on that site&rsquo;s rules, so check where you plan to post it. See the <a href="/guides/sharing-publishing-your-tour/">sharing guide</a> for where tours work and what to check first.</p></div></details>
-        <details class="faq-item"><summary>How long does my tour stay online?</summary><div class="faq-a"><p>Every tour is hosted for 90 days at no extra cost. After that, keeping it online is $20 per month.</p></div></details>
-        <details class="faq-item"><summary>Who owns the tour and the files?</summary><div class="faq-a"><p>Media Mansion keeps the copyright. Once you have paid, you receive a license to use the delivered media to market and promote that property, including MLS, social media, websites and print. It cannot be resold or passed to third parties without written permission. See the <a href="/terms/">terms</a> for details.</p></div></details>
-        <details class="faq-item"><summary>How accurate are the measurements?</summary><div class="faq-a"><p>Matterport rates the Pro3&rsquo;s raw depth data at about &plusmn;20 mm at 10 m. Real-world accuracy depends on the space and how it is scanned, so treat tour measurements as a planning and documentation tool, not a replacement for a licensed survey or engineered drawings. Verify critical dimensions on site before ordering materials. For a plain-language explanation, read <a href="/guides/what-is-a-pro3-scan/">What Is a Pro3 Scan?</a></p></div></details>
-        <details class="faq-item"><summary>Do I need special software to view or use the files?</summary><div class="faq-a"><p>No. Tours open in a browser. Technical files such as E57, CAD and BIM are for professional design software like AutoCAD or Revit, which your architect or contractor will already use. Our <a href="/guides/which-files-do-i-need/">file guide</a> shows which file suits which job.</p></div></details>
+        <details class="faq-item"><summary><h3 class="faq-q">What do I get after the scan?</h3></summary><div class="faq-a"><p>A shareable tour link and exterior 360° shots, delivered within 24 to 48 hours. You can add a measured floor plan ($40) and, if your designer, architect or adjuster needs them, technical files such as MatterPak, E57 point cloud, CAD, BIM or Xactimate TruePlan sketch files. Still frames pulled from the scan are available on request.</p></div></details>
+        <details class="faq-item"><summary><h3 class="faq-q">How do I share or embed my tour?</h3></summary><div class="faq-a"><p>You receive a link that opens on desktop and mobile with no app. Add it to your MLS virtual tour field, listing website, emails or social posts, or embed it on a website. How a tour appears on a particular MLS or listing site depends on that site&rsquo;s rules, so check where you plan to post it. See the <a href="/guides/sharing-publishing-your-tour/">sharing guide</a> for where tours work and what to check first.</p></div></details>
+        <details class="faq-item"><summary><h3 class="faq-q">How long does my tour stay online?</h3></summary><div class="faq-a"><p>Every tour is hosted for 90 days at no extra cost. After that, keeping it online is $20 per month.</p></div></details>
+        <details class="faq-item"><summary><h3 class="faq-q">Who owns the tour and the files?</h3></summary><div class="faq-a"><p>Media Mansion keeps the copyright. Once you have paid, you receive a license to use the delivered media to market and promote that property, including MLS, social media, websites and print. It cannot be resold or passed to third parties without written permission. See the <a href="/terms/">terms</a> for details.</p></div></details>
+        <details class="faq-item"><summary><h3 class="faq-q">How accurate are the measurements?</h3></summary><div class="faq-a"><p>Matterport rates the Pro3&rsquo;s raw depth data at about &plusmn;20 mm at 10 m. Real-world accuracy depends on the space and how it is scanned, so treat tour measurements as a planning and documentation tool, not a replacement for a licensed survey or engineered drawings. Verify critical dimensions on site before ordering materials. For a plain-language explanation, read <a href="/guides/what-is-a-pro3-scan/">What Is a Pro3 Scan?</a></p></div></details>
+        <details class="faq-item"><summary><h3 class="faq-q">Do I need special software to view or use the files?</h3></summary><div class="faq-a"><p>No. Tours open in a browser. Technical files such as E57, CAD and BIM are for professional design software like AutoCAD or Revit, which your architect or contractor will already use. Our <a href="/guides/which-files-do-i-need/">file guide</a> shows which file suits which job.</p></div></details>
       </div></div>
       <div class="faq-group"><h3>Google Street View &amp; other questions</h3><div class="faq-list">
-        <details class="faq-item"><summary>Can you put my business on Google Street View?</summary><div class="faq-a"><p>Yes, for businesses such as shops, restaurants and offices. We publish your Matterport tour to Google Street View from the Matterport account, which can help people see inside your location on Google Maps. Google does not allow residential homes on Street View, so we do not offer it for houses or apartments, and Google decides when and how published imagery appears. Publishing is a flat $50 per location. Mention it in the booking notes or <a href="mailto:hello@mediamansion.com">email us</a>. The <a href="/guides/businesses-storefronts/">storefront guide</a> covers how to prepare.</p></div></details>
-        <details class="faq-item"><summary>Can you scan large or commercial properties?</summary><div class="faq-a"><p>Yes. Our <a href="/#portfolio">portfolio</a> includes a restaurant and a senior living community. Properties over 8,000 sq ft are quoted individually.</p></div></details>
-        <details class="faq-item"><summary>Do you offer drone aerials?</summary><div class="faq-a"><p>Not yet. Drone aerials are coming soon, and we will add them to the booking tool when they are ready.</p></div></details>
-        <details class="faq-item"><summary>Are you insured?</summary><div class="faq-a"><p>Yes. Media Mansion is fully insured, with up to $1M in general liability coverage. A certificate of insurance is available on request for your brokerage or property manager.</p></div></details>
+        <details class="faq-item"><summary><h3 class="faq-q">Can you put my business on Google Street View?</h3></summary><div class="faq-a"><p>Yes, for businesses such as shops, restaurants and offices. We publish your Matterport tour to Google Street View from the Matterport account, which can help people see inside your location on Google Maps. Google does not allow residential homes on Street View, so we do not offer it for houses or apartments, and Google decides when and how published imagery appears. Publishing is a flat $50 per location. Mention it in the booking notes or <a href="mailto:hello@mediamansion.com">email us</a>. The <a href="/guides/businesses-storefronts/">storefront guide</a> covers how to prepare.</p></div></details>
+        <details class="faq-item"><summary><h3 class="faq-q">Can you scan large or commercial properties?</h3></summary><div class="faq-a"><p>Yes. Our <a href="/#portfolio">portfolio</a> includes a restaurant and a senior living community. Properties over 8,000 sq ft are quoted individually.</p></div></details>
+        <details class="faq-item"><summary><h3 class="faq-q">Do you offer drone aerials?</h3></summary><div class="faq-a"><p>Not yet. Drone aerials are coming soon, and we will add them to the booking tool when they are ready.</p></div></details>
+        <details class="faq-item"><summary><h3 class="faq-q">Are you insured?</h3></summary><div class="faq-a"><p>Yes. Media Mansion is fully insured, with up to $1M in general liability coverage. A certificate of insurance is available on request for your brokerage or property manager.</p></div></details>
       </div></div>
   </div>
 </section>
@@ -491,7 +544,7 @@
   <div class="wrap">
     <div class="cta-band">
       <div>
-        <h3>Ready for your 3D tour?</h3>
+        <p class="cta-title">Ready for your 3D tour?</p>
         <p>See your exact price in about 30 seconds, or book a time now. Questions? Email <a href="mailto:hello@mediamansion.com" style="color:var(--gold)">hello@mediamansion.com</a> or call <a href="tel:+12153157904" style="color:var(--gold)">(215) 315-7904</a>.</p>
       </div>
       <div class="actions"><a class="btn solid" href="/quote/">Instant quote</a><a class="btn ghost" href="/booking/">Book a scan</a></div>

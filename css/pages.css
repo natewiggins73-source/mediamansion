@@ -70,6 +70,7 @@ a.card:hover{border-color:rgba(201,161,92,.6);transform:translateY(-4px)}
 .card .more{margin-top:auto;padding-top:18px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 .ticks{list-style:none;display:grid;gap:8px}
 .ticks li{position:relative;padding-left:17px;font-size:15px;color:var(--taupe-lt);line-height:1.5}
+.ticks li a{color:var(--gold);border-bottom:1px solid rgba(201,161,92,.4)}
 .ticks li::before{content:"";position:absolute;left:0;top:.56em;width:5px;height:5px;background:var(--gold)}
 .note{border-left:2px solid var(--gold);padding:14px 18px;background:rgba(201,161,92,.07);font-size:14.5px;color:var(--taupe-lt);line-height:1.65;margin-top:22px;max-width:78ch}
 .note a{color:var(--gold);border-bottom:1px solid rgba(201,161,92,.4)}
@@ -116,6 +117,7 @@ td b{color:#fff;font-weight:500}
 .faq-item{border-bottom:1px solid var(--line)}
 .faq-item summary{list-style:none;cursor:pointer;padding:22px 46px 22px 0;position:relative;font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:.02em;text-transform:uppercase;line-height:1.16;color:#fff;transition:color .2s}
 .faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary .faq-q{font:inherit;letter-spacing:inherit;text-transform:inherit;line-height:inherit;color:inherit;margin:0}
 .faq-item summary:hover,.faq-item[open] summary{color:var(--gold)}
 .faq-item summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-family:var(--sans);font-size:24px;font-weight:300;color:var(--gold);transition:transform .25s}
 .faq-item[open] summary::after{transform:translateY(-50%) rotate(45deg)}
@@ -143,7 +145,8 @@ td b{color:#fff;font-weight:500}
 
 /* ---------- cta band ---------- */
 .cta-band{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:34px;display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap}
-.cta-band h3{font-size:30px;margin-bottom:8px}
+.cta-band h3,.cta-band .cta-title{font-size:30px;margin-bottom:8px}
+.cta-band .cta-title{font-family:var(--display);font-weight:400;line-height:1;letter-spacing:.03em;text-transform:uppercase;color:#fff;max-width:none}
 .cta-band p{font-size:15px;color:var(--taupe-lt);max-width:56ch}
 .cta-band .actions{flex:0 1 auto;max-width:100%}
 
