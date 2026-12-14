@@ -178,7 +178,7 @@ function load(){
   const code = getCode();
   if (!code) return showStatus('Link not found', 'Please check the link you were sent, or email <a href="mailto:hello@mediamansion.com">hello@mediamansion.com</a>.');
   const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 20000);
-  fetch(`${API}?action=delivery&c=${encodeURIComponent(code)}`, { signal: ctl.signal, referrerPolicy: 'no-referrer' })
+  fetch(`${API}?action=delivery&code=${encodeURIComponent(code)}`, { signal: ctl.signal, referrerPolicy: 'no-referrer' })
     .then(r => r.json())
     .then(d => {
       clearTimeout(to);
