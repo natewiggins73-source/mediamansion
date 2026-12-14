@@ -63,7 +63,18 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,7vw,72px);lin
 .status h1{font-size:clamp(36px,6vw,56px)}
 .status p{color:var(--taupe-lt);max-width:46ch;margin:10px auto 0}
 .status a{color:var(--gold)}
-.skel{height:14px;border-radius:4px;background:linear-gradient(90deg,#141413,#22211f,#141413);background-size:200% 100%;animation:sh 1.3s infinite linear}
+.loading{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 0 60px}
+.spinner{position:relative;width:64px;height:64px;margin-bottom:28px}
+.spinner::before,.spinner::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid transparent}
+.spinner::before{border-color:rgba(201,161,92,.18)}
+.spinner::after{border-top-color:var(--gold);border-right-color:var(--gold);animation:spin 1s linear infinite}
+.spinner i{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px 3px rgba(201,161,92,.5);animation:pulse 1.6s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.loading h1{font-size:clamp(34px,5vw,48px);margin:0 0 8px}
+.loading p{color:var(--taupe-lt);font-size:15px;min-height:1.6em;transition:opacity .3s}
+.dots::after{content:"";display:inline-block;width:1.2em;text-align:left;animation:dots 1.4s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
 @keyframes sh{to{background-position:-200% 0}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#fff;color:#0b0c0d;font-size:14px;font-weight:500;padding:10px 16px;border-radius:6px;opacity:0;transition:.25s;pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%)}
@@ -81,7 +92,7 @@ footer a:hover{color:var(--gold)}
   .file .fn{flex:1 1 calc(100% - 66px)}
   .file .btn{margin-left:66px}
 }
-@media (prefers-reduced-motion:reduce){.skel{animation:none}}
+@media (prefers-reduced-motion:reduce){.spinner::after{animation-duration:3s}.spinner i,.dots::after{animation:none}}
 </style>
 </head>
 <body>
@@ -94,9 +105,11 @@ footer a:hover{color:var(--gold)}
 
 <main>
   <div class="wrap" id="app" aria-live="polite">
-    <div class="eyebrow">Your delivery</div>
-    <div style="margin-top:22px;max-width:520px"><div class="skel" style="height:56px;width:80%"></div><div class="skel" style="margin-top:14px;width:50%"></div></div>
-    <div class="card"><div class="skel" style="width:30%"></div><div class="skel" style="margin-top:18px"></div><div class="skel" style="margin-top:12px;width:70%"></div></div>
+    <div class="loading" role="status">
+      <div class="spinner" aria-hidden="true"><i></i></div>
+      <h1>Preparing your delivery</h1>
+      <p id="load-msg"><span class="dots">Finding your files</span></p>
+    </div>
   </div>
 </main>
 
@@ -174,7 +187,21 @@ function render(d){
   }));
 }
 
+const LOAD_STEPS = ['Finding your files', 'Gathering your 3D tours', 'Getting your downloads ready', 'Almost there'];
+let loadTimer = null;
+function startLoadingMessages(){
+  const el = document.getElementById('load-msg'); let i = 0;
+  if (!el) return;
+  loadTimer = setInterval(() => {
+    if (!document.getElementById('load-msg')) return clearInterval(loadTimer);
+    i = Math.min(i + 1, LOAD_STEPS.length - 1);
+    el.style.opacity = 0;
+    setTimeout(() => { el.innerHTML = `<span class="dots">${LOAD_STEPS[i]}</span>`; el.style.opacity = 1; }, 300);
+    if (i === LOAD_STEPS.length - 1) clearInterval(loadTimer);
+  }, 2200);
+}
 function load(){
+  startLoadingMessages();
   const code = getCode();
   if (!code) return showStatus('Link not found', 'Please check the link you were sent, or email <a href="mailto:hello@mediamansion.com">hello@mediamansion.com</a>.');
   const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 20000);
