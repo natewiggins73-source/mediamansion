@@ -1017,7 +1017,7 @@ h1,h2,h3,.display{font-family:var(--display);font-weight:400;text-transform:uppe
   <div class="next-steps">
     <h3>What happens next</h3>
     <ol>
-      <li><strong>We'll email you within 12 hours</strong> to confirm the details and ask about anything else we need.</li>
+      <li id="next-confirm"><strong>Check your inbox.</strong> Your confirmation email has the details and a link to reschedule or cancel, up to 24 hours before your visit.</li>
       <li>Our technician arrives at your start time and calls the site contact on arrival.</li>
       <li>Your 3D tour (and photos, if you asked us to pull them) are delivered in 24–48 hours. Matterport files follow the turnaround listed with each one.</li>
       <li>Payment is collected on the day of the visit or shortly after, always before final files are released. Your invoice is sent within 24 hours of the visit.</li>
@@ -1780,14 +1780,15 @@ function showSuccess(cal){
   const first=$('fullname').value.trim().split(' ')[0]||'there';
   $('success-title').textContent = cal.status==='added' ? "You're booked" : 'Request received';
   $('success-body').innerHTML = cal.status==='added'
-    ? `Thanks, ${esc(first)}. Your visit is on our calendar for <strong>${esc(S.slot.label)}</strong>. We'll email you within 12 hours to confirm the details.`
-    : `Thanks, ${esc(first)}. We've got your request for <strong>${esc(S.slot?S.slot.label:'your preferred time')}</strong>. We'll email you within 12 hours to confirm the time and details.`;
+    ? `Thanks, ${esc(first)}. Your visit is booked for <strong>${esc(S.slot.label)}</strong>. A confirmation email is on its way to <strong>${esc($('email').value.trim())}</strong>, with a link to reschedule or cancel if plans change.`
+    : `Thanks, ${esc(first)}. We've got your request for <strong>${esc(S.slot?S.slot.label:'your preferred time')}</strong>. We'll email you shortly to confirm the time and details.`;
   $('success-review').innerHTML=[
     {k:'Property', b:`${esc(fullAddress())}<br><span class="muted">${S.sqft.toLocaleString()} sq ft · ${captureText()}</span>`},
     {k:'Visit', b:`${esc(S.slot?S.slot.label:'—')}<br><span class="muted">Estimated visit: ${visitText()}</span>`},
     {k:'Order', b:o.lines.map(l=>esc(l.n)+' <span class="muted">· '+lineLabel(l)+'</span>').join('<br>')},
     {k:'Estimated total', b:`<strong>${fmtR(o.lo,o.hi)}</strong> <span class="muted">· plus sales tax on your invoice · nothing charged today</span>`}
   ].map(c=>`<div class="rev"><div class="rh"><h4>${c.k}</h4></div><div class="rb">${c.b}</div></div>`).join('');
+  if(cal.status!=='added') $('next-confirm').innerHTML='<strong>We\'ll email you shortly</strong> to confirm your time and ask about anything else we need.';
   $('success').classList.add('show');
   window.scrollTo({top:0,behavior:'smooth'});
 }
