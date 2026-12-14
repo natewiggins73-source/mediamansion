@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Delivery | Media Mansion</title>
+<meta name="description" content="Your Media Mansion delivery: your Matterport 3D tour links, your files to download and your hosting details for the property, all in one place.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#060a0c">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --black:#060a0c;--panel:#141413;--panel-2:#1c1b19;--line:rgba(255,255,255,.1);
+  --taupe:#9c9489;--taupe-lt:#c9c2b8;--cream:#eceae5;--gold:#c9a15c;--gold-dk:#a5813f;
+  --serif:'DM Serif Display',Georgia,serif;--display:'Bebas Neue',Impact,sans-serif;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;--r:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);font-weight:400;color:var(--cream);background:var(--black);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit}
+.wrap{width:100%;max-width:860px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
+header img{height:52px;width:auto;display:block}
+header .help{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe-lt);text-decoration:none;text-align:right}
+header .help b{display:block;color:#fff;font-weight:500;letter-spacing:.1em}
+main{flex:1;padding:56px 0 72px}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,7vw,72px);line-height:.95;letter-spacing:.01em;text-transform:uppercase;color:#fff;margin:14px 0 10px;overflow-wrap:anywhere}
+.for{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.6vw,26px);color:var(--taupe-lt)}
+.meta{margin-top:8px;font-size:14px;color:var(--taupe)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px 26px 24px;margin-top:28px}
+.card h2{font-family:var(--display);font-weight:400;font-size:28px;letter-spacing:.04em;color:#fff;line-height:1;margin-bottom:16px}
+.tours{display:flex;flex-direction:column;gap:12px}
+.tour{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2)}
+.tour .tl{font-family:var(--serif);font-size:20px;color:#fff;line-height:1.2}
+.tour .tu{display:block;font-family:var(--sans);font-size:12.5px;color:var(--taupe);overflow-wrap:anywhere;margin-top:2px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:11px 16px;border-radius:4px;border:1px solid var(--gold);background:var(--gold);color:#0b0c0d;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.btn:hover{background:transparent;color:var(--gold)}
+.btn.ghost{background:transparent;color:var(--cream);border-color:rgba(255,255,255,.28)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.files{list-style:none;display:flex;flex-direction:column}
+.file{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+.file:first-child{border-top:0;padding-top:2px}
+.ext{flex:0 0 auto;width:52px;height:40px;border-radius:6px;border:1px solid rgba(201,161,92,.45);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:17px;letter-spacing:.06em}
+.fn{flex:1;min-width:0}
+.fn b{display:block;font-weight:500;color:#fff;overflow-wrap:anywhere;line-height:1.35}
+.fn span{font-size:12.5px;color:var(--taupe)}
+.empty{color:var(--taupe-lt);font-size:15px}
+.note{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.5;color:var(--cream);white-space:pre-line}
+.host{border-left:3px solid var(--gold)}
+.host p{font-size:15px;color:var(--taupe-lt)}
+.host p strong{color:#fff;font-weight:600}
+.status{text-align:center;padding:40px 0}
+.status h1{font-size:clamp(36px,6vw,56px)}
+.status p{color:var(--taupe-lt);max-width:46ch;margin:10px auto 0}
+.status a{color:var(--gold)}
+.skel{height:14px;border-radius:4px;background:linear-gradient(90deg,#141413,#22211f,#141413);background-size:200% 100%;animation:sh 1.3s infinite linear}
+@keyframes sh{to{background-position:-200% 0}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#fff;color:#0b0c0d;font-size:14px;font-weight:500;padding:10px 16px;border-radius:6px;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+footer{border-top:1px solid var(--line);padding:26px 0 30px;font-size:13px;color:var(--taupe)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--taupe-lt);text-decoration:none}
+footer a:hover{color:var(--gold)}
+@media (max-width:600px){
+  main{padding:36px 0 56px}
+  header img{height:42px}
+  .card{padding:20px 18px}
+  .tour .btns{width:100%}
+  .tour .btn{flex:1}
+  .file{flex-wrap:wrap;row-gap:10px}
+  .file .fn{flex:1 1 calc(100% - 66px)}
+  .file .btn{margin-left:66px}
+}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="/" aria-label="Media Mansion home"><img src="/img/logo-media-mansion-header.webp" width="320" height="155" alt="Media Mansion"></a>
+    <a class="help" href="mailto:hello@mediamansion.com">Questions?<b>hello@mediamansion.com</b></a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" id="app" aria-live="polite">
+    <div class="eyebrow">Your delivery</div>
+    <div style="margin-top:22px;max-width:520px"><div class="skel" style="height:56px;width:80%"></div><div class="skel" style="margin-top:14px;width:50%"></div></div>
+    <div class="card"><div class="skel" style="width:30%"></div><div class="skel" style="margin-top:18px"></div><div class="skel" style="margin-top:12px;width:70%"></div></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr"></span> Media Mansion &middot; Philadelphia</span>
+    <span><a href="tel:+12153157904">(215) 315-7904</a> &middot; <a href="mailto:hello@mediamansion.com">hello@mediamansion.com</a></span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbzovG-j1Q4GpshxiTSUIm-kakq9uO8trPSusJaMfAVnkGDoowonJFkU39m6fUaSevUS/exec';
+const app = document.getElementById('app');
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => /^https:\/\//i.test(u) ? u : '#';
+function getCode(){
+  const q = decodeURIComponent(location.search.replace(/^\?/, '') || location.hash.replace(/^#/, ''));
+  const m = q.match(/(?:^|[=&])([A-Za-z0-9]{7})(?:$|&)/) || q.match(/^([A-Za-z0-9]{7})$/);
+  return m ? m[1].toUpperCase() : '';
+}
+function toast(msg){
+  const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1800);
+}
+function showStatus(title, html){
+  app.innerHTML = `<div class="status"><h1>${esc(title)}</h1><p>${html}</p></div>`;
+}
+function extOf(name){
+  const m = String(name).match(/\.([A-Za-z0-9]{1,5})$/); return m ? m[1].toUpperCase() : 'FILE';
+}
+
+function render(d){
+  document.title = `${d.address} | Media Mansion`;
+  const tours = d.tours.map((u, i) => `
+    <div class="tour">
+      <div><span class="tl">${d.tours.length > 1 ? '3D Tour ' + (i + 1) : '3D Tour'}</span><span class="tu">${esc(u.replace(/^https?:\/\//, ''))}</span></div>
+      <div class="btns">
+        <a class="btn" href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer">Open tour</a>
+        <button class="btn ghost" type="button" data-copy="${esc(u)}">Copy link</button>
+      </div>
+    </div>`).join('');
+  const files = d.files.length
+    ? `<ul class="files">${d.files.map(f => `
+        <li class="file">
+          <span class="ext" aria-hidden="true">${esc(extOf(f.name))}</span>
+          <span class="fn"><b>${esc(f.name)}</b>${f.size ? `<span>${esc(f.size)}</span>` : ''}</span>
+          <a class="btn${f.download ? '' : ' ghost'}" href="${esc(safeUrl(f.download || f.view))}" target="_blank" rel="noopener noreferrer">${f.download ? 'Download' : 'Open'}</a>
+        </li>`).join('')}</ul>`
+    : `<p class="empty">Your files are being prepared. They&rsquo;ll appear here as soon as they&rsquo;re ready.</p>`;
+  let host = '';
+  if (d.tours.length && d.subscribed) {
+    host = `<p>${d.tours.length > 1 ? 'Your 3D tours are' : 'Your 3D tour is'} on a monthly hosting plan and ${d.tours.length > 1 ? 'stay' : 'stays'} live. Questions about it? <a href="mailto:hello@mediamansion.com" style="color:var(--gold)">Email us</a>.</p>`;
+  } else if (d.tours.length && d.liveUntil) {
+    host = d.ended
+      ? `<p>Hosting for your ${d.tours.length > 1 ? '3D tours' : '3D tour'} ended on <strong>${esc(d.liveUntil)}</strong>. To bring ${d.tours.length > 1 ? 'them' : 'it'} back online, <a href="mailto:hello@mediamansion.com" style="color:var(--gold)">contact us</a> and we&rsquo;ll set up a ${esc(d.price)} subscription.</p>`
+      : `<p>${d.tours.length > 1 ? 'Your 3D tours are' : 'Your 3D tour is'} live until <strong>${esc(d.liveUntil)}</strong>. We&rsquo;ll email you ${esc(d.reminderDays)} days before. To keep ${d.tours.length > 1 ? 'them' : 'it'} live after that, just reply and we&rsquo;ll set up a ${esc(d.price)} subscription.</p>`;
+  }
+  app.innerHTML = `
+    <div class="eyebrow">Your delivery</div>
+    <h1>${esc(d.address)}</h1>
+    ${d.client ? `<div class="for">Prepared for ${esc(d.client)}</div>` : ''}
+    ${d.scanDate ? `<div class="meta">Scanned ${esc(d.scanDate)}</div>` : ''}
+    ${d.note ? `<div class="card"><p class="note">${esc(d.note)}</p></div>` : ''}
+    ${d.tours.length ? `<section class="card"><h2>${d.tours.length > 1 ? '3D Tours' : '3D Tour'}</h2><div class="tours">${tours}</div></section>` : ''}
+    <section class="card"><h2>Files</h2>${files}</section>
+    ${host ? `<section class="card host"><h2>Hosting</h2>${host}</section>` : ''}`;
+  app.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
+    const u = b.getAttribute('data-copy');
+    (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject())
+      .then(() => toast('Tour link copied'))
+      .catch(() => { window.prompt('Copy this link:', u); });
+  }));
+}
+
+function load(){
+  const code = getCode();
+  if (!code) return showStatus('Link not found', 'Please check the link you were sent, or email <a href="mailto:hello@mediamansion.com">hello@mediamansion.com</a>.');
+  const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 20000);
+  fetch(`${API}?action=delivery&c=${encodeURIComponent(code)}`, { signal: ctl.signal, referrerPolicy: 'no-referrer' })
+    .then(r => r.json())
+    .then(d => {
+      clearTimeout(to);
+      if (d && d.ok) return render(d);
+      if (d && d.reason === 'not found') return showStatus('Link not found', 'This link isn&rsquo;t active. Please check the link you were sent, or email <a href="mailto:hello@mediamansion.com">hello@mediamansion.com</a>.');
+      throw new Error(d && d.reason || 'bad response');
+    })
+    .catch(err => {
+      clearTimeout(to); console.error('Delivery:', err);
+      showStatus('Something went wrong', 'We couldn&rsquo;t load your delivery just now. Please refresh in a minute, or email <a href="mailto:hello@mediamansion.com">hello@mediamansion.com</a>.');
+    });
+}
+load();
+</script>
+</body>
+</html>
