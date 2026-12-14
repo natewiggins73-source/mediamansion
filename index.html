@@ -31,8 +31,8 @@
 <link rel="dns-prefetch" href="https://my.matterport.com">
 <link rel="preload" as="image" href="/img/hero-final-desktop.webp" type="image/webp" fetchpriority="high" media="(min-width:701px)">
 <link rel="preload" as="image" href="/img/hero-final-mobile.webp" type="image/webp" fetchpriority="high" media="(max-width:700px)">
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap"></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -395,7 +395,7 @@
     --paper:#f7f5f1;
     --gold:#c9a15c;
     --gold-dk:#a5813f;
-    --serif:'DM Serif Display',Georgia,serif;
+    
     --display:'Bebas Neue',Impact,sans-serif;
     --sans:'Inter',system-ui,-apple-system,sans-serif;
     --max:1180px;
@@ -421,7 +421,7 @@
   .btn.ghost{border-color:rgba(255,255,255,.3);color:#fff}
   .btn.ghost:hover{background:#fff;color:var(--black);border-color:#fff}
   :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-  .kicker{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.2vw,26px);color:var(--taupe-lt)}
+  .kicker{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
 
   /* ---------- page loader ---------- */
   .page-loader{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;opacity:1;transition:opacity .45s ease}
@@ -505,10 +505,10 @@
   @keyframes pulseDot{0%,100%{box-shadow:0 0 10px 1px rgba(201,161,92,.4)}50%{box-shadow:0 0 16px 4px rgba(201,161,92,.7)}}
   .hero h1.eyebrow{font-family:inherit;line-height:inherit;letter-spacing:.2em}
   .hero .hero-title{font-family:var(--display);font-weight:400;letter-spacing:.01em;text-transform:uppercase;font-size:clamp(52px,9vw,140px);line-height:.84}
-  .hero .hero-title .type{display:inline-block;color:var(--gold);font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;font-size:.74em;line-height:1.05}
+  .hero .hero-title .type{display:inline-block;color:var(--gold);font-family:var(--display);text-transform:uppercase;letter-spacing:.01em;font-size:.84em;line-height:1}
   .hero .hero-title .cursor{display:inline-block;width:3px;height:.78em;background:var(--gold);margin-left:8px;vertical-align:baseline;animation:blink 1s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
-  .hero .tagline{font-family:var(--serif);font-style:italic;font-size:clamp(18px,2.4vw,30px);color:var(--taupe-lt);margin:30px 0 38px}
+  .hero .tagline{font-family:var(--sans);font-weight:300;font-size:clamp(17px,1.7vw,21px);letter-spacing:.01em;line-height:1.5;color:var(--taupe-lt);margin:30px 0 38px}
   .hero .actions{display:flex;gap:16px;flex-wrap:wrap}
   .hero .actions .btn{background:#fff;border-color:#fff;color:var(--black)}
   .hero .actions .btn:hover{background:var(--gold);border-color:var(--gold)}
@@ -558,7 +558,7 @@
 
   /* ---------- about ---------- */
   .about .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:80px;align-items:center}
-  .about .kicker{margin-bottom:28px;display:block;color:var(--gold);font-style:italic;font-size:clamp(29px,3.3vw,38px);line-height:1.16}
+  .about .kicker{margin-bottom:28px;display:block;color:var(--gold);font-family:var(--display);font-weight:400;letter-spacing:.01em;font-size:clamp(40px,4.6vw,60px);line-height:.95}
   @media (max-width:860px){.about .kicker{margin-bottom:20px}}
   .about p{font-size:18px;max-width:56ch;margin-bottom:22px;color:#e9e6e0;line-height:1.7}
   .about .about-note{display:flex;align-items:flex-start;gap:10px;margin-top:22px;max-width:none;font-size:10px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;line-height:1.65;color:var(--taupe-lt)}
@@ -667,7 +667,7 @@
   .svc li{display:flex;gap:11px;align-items:baseline;min-width:0;overflow-wrap:anywhere;line-height:1.42}
   .svc li::before{content:"";width:5px;height:5px;background:var(--gold);flex:none;transform:translateY(-3px)}
   .svc .foot{margin-top:auto;padding-top:22px}
-  .svc .price{font-family:var(--serif);font-size:29px;font-weight:400;color:var(--gold)}
+  .svc .price{font-family:var(--sans);font-size:26px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:var(--gold)}
   .svc .price small{font-family:var(--sans);font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe);margin-left:10px;white-space:nowrap;display:inline-block}
   .svc .go{display:block;margin-top:12px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe);transition:color .2s}
   .svc a.svc-tile:hover .go{color:var(--gold)}
@@ -708,7 +708,7 @@
   .contact .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:center}
   @media (max-width:860px){.contact .wrap{grid-template-columns:1fr}}
   .contact h2{font-size:clamp(64px,9vw,130px);margin:10px 0 24px}
-  .contact .email{font-family:var(--serif);font-size:clamp(24px,3.4vw,42px);display:inline-block;margin-bottom:40px;border-bottom:2px solid var(--gold);padding-bottom:10px;word-break:break-word}
+  .contact .email{font-family:var(--sans);font-weight:300;letter-spacing:-.01em;font-size:clamp(22px,3vw,38px);display:inline-block;margin-bottom:40px;border-bottom:2px solid var(--gold);padding-bottom:10px;word-break:break-word}
   .contact .cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe)}
   .contact .cta a:not(.btn){font-weight:600;font-size:13px;letter-spacing:.12em;color:#efece6;border-bottom:1px solid rgba(255,255,255,.28);padding-bottom:2px;transition:color .2s,border-color .2s}
   .contact .cta a:not(.btn):hover{color:#fff;border-color:var(--gold)}
