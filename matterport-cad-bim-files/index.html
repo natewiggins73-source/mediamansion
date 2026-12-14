@@ -91,31 +91,51 @@
       "offers": [
         {
           "@type": "Offer",
-          "name": "Measured floor plan",
+          "name": "Schematic floor plan",
           "priceCurrency": "USD",
-          "description": "Professional measured plan of the property, with room sizes.",
-          "price": 40
+          "description": "2D floor plan with room names and dimensions, made by Matterport from your scan. Up to 25,000 sq ft.",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "priceCurrency": "USD",
+            "minPrice": 50,
+            "maxPrice": 65
+          }
         },
         {
           "@type": "Offer",
           "name": "Property Intelligence Report",
           "priceCurrency": "USD",
           "description": "Automated MLS-ready measurement and room-by-room report from your scan.",
-          "price": 40
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "priceCurrency": "USD",
+            "minPrice": 35,
+            "maxPrice": 45
+          }
         },
         {
           "@type": "Offer",
           "name": "MatterPak bundle",
           "priceCurrency": "USD",
           "description": "Textured 3D model, point cloud, and floor and ceiling plan images for outside 3D or CAD software.",
-          "price": 80
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "priceCurrency": "USD",
+            "minPrice": 80,
+            "maxPrice": 95
+          }
         },
         {
           "@type": "Offer",
           "name": "E57 point cloud",
           "priceCurrency": "USD",
           "description": "High-density raw point cloud for professional point-cloud, CAD and BIM software (Revit, AutoCAD, ReCap).",
-          "price": 160
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "priceCurrency": "USD",
+            "minPrice": 135,
+            "maxPrice": 155
+          }
         },
         {
           "@type": "Offer",
@@ -125,7 +145,8 @@
           "priceSpecification": {
             "@type": "PriceSpecification",
             "priceCurrency": "USD",
-            "minPrice": 180
+            "minPrice": 125,
+            "maxPrice": 4075
           }
         },
         {
@@ -136,7 +157,8 @@
           "priceSpecification": {
             "@type": "PriceSpecification",
             "priceCurrency": "USD",
-            "minPrice": 300
+            "minPrice": 270,
+            "maxPrice": 12315
           }
         },
         {
@@ -147,7 +169,20 @@
           "priceSpecification": {
             "@type": "PriceSpecification",
             "priceCurrency": "USD",
-            "minPrice": 140
+            "minPrice": 225,
+            "maxPrice": 250
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Matterport Sketch",
+          "priceCurrency": "USD",
+          "description": "Loss sketch for Claims Estimate, made by Matterport from your scan. Up to 25,000 sq ft.",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "priceCurrency": "USD",
+            "minPrice": 55,
+            "maxPrice": 300
           }
         }
       ]
@@ -168,7 +203,7 @@
         "@id": "https://mediamansion.com/#business"
       },
       "inLanguage": "en-US",
-      "dateModified": "2026-12-05"
+      "dateModified": "2026-12-14"
     },
     {
       "@type": "BreadcrumbList",
@@ -238,12 +273,23 @@
 <section class="sec" id="files">
   <div class="wrap">
     <h2>Files &amp; prices</h2>
-    <p class="sub">Matches the instant quote and booking tool</p>
-    <div class="tbl-wrap"><table class="stack">
-      <thead><tr><th scope="col">File</th><th scope="col">What it is</th><th scope="col">Format</th><th scope="col">Price</th><th scope="col">Turnaround</th></tr></thead>
-      <tbody><tr><td><b>Measured floor plan</b></td><td data-label="What it is">Professional measured plan of the property, with room sizes.</td><td data-label="Format">Image</td><td class="price" data-label="Price">$40</td><td data-label="Turnaround">24&ndash;48 hrs</td></tr><tr><td><b>Property Intelligence Report</b></td><td data-label="What it is">Automated MLS-ready measurement and room-by-room report from your scan.</td><td data-label="Format">Report</td><td class="price" data-label="Price">$40</td><td data-label="Turnaround">Within 1 business day of processing</td></tr><tr><td><b>MatterPak bundle</b></td><td data-label="What it is">Textured 3D model, point cloud, and floor and ceiling plan images for outside 3D or CAD software.</td><td data-label="Format">OBJ/MTL, .xyz, images</td><td class="price" data-label="Price">$80</td><td data-label="Turnaround">1&ndash;2 business days</td></tr><tr><td><b>E57 point cloud</b></td><td data-label="What it is">High-density raw point cloud for professional point-cloud, CAD and BIM software (Revit, AutoCAD, ReCap).</td><td data-label="Format">E57</td><td class="price" data-label="Price">$160</td><td data-label="Turnaround">1&ndash;2 business days</td></tr><tr><td><b>CAD floor plan</b></td><td data-label="What it is">2D CAD floor plan drawings, ready for architects and designers.</td><td data-label="Format">DWG, with DXF versions</td><td class="price" data-label="Price">From $180</td><td data-label="Turnaround">3&ndash;5 business days; longer for complex properties</td></tr><tr><td><b>BIM model</b></td><td data-label="What it is">Building Information Model for renovation, design or construction planning, at LOD 200.</td><td data-label="Format">Revit (RVT) or IFC</td><td class="price" data-label="Price">From $300</td><td data-label="Turnaround">2&ndash;7 business days; 1&ndash;2 weeks for large or complex properties</td></tr><tr><td><b>TruePlan sketch</b></td><td data-label="What it is">Insurance and restoration-ready sketch file, compatible with Xactimate.</td><td data-label="Format">.SKX</td><td class="price" data-label="Price">From $140</td><td data-label="Turnaround">2&ndash;3 business days; up to a week for complex properties</td></tr></tbody>
+    <p class="sub">Estimates for files Matterport makes from your scan. Matches the instant quote and booking tool.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th scope="col">File</th><th scope="col">What it is</th><th scope="col">Price</th><th scope="col">Turnaround</th></tr></thead>
+      <tbody><tr><td><b>Schematic floor plan</b></td><td>2D floor plan with room names and dimensions, for listings and marketing. Up to 25,000 sq ft.</td><td class="price">$50&ndash;$65</td><td>About 2 business days</td></tr><tr><td><b>MatterPak bundle</b></td><td>3D mesh (OBJ), colored point cloud, and high-res floor and ceiling plan images.</td><td class="price">$80&ndash;$95</td><td>Within a day</td></tr><tr><td><b>E57 point cloud</b></td><td>High-density colored point cloud for Revit, AutoCAD, ReCap and most 3D software.</td><td class="price">$135&ndash;$155</td><td>1&ndash;2 business days</td></tr><tr><td><b>TruePlan for Xactimate</b></td><td>As-built Xactimate sketch for insurance and restoration estimates.</td><td class="price">$225&ndash;$250</td><td>2&ndash;3 business days</td></tr><tr><td><b>Matterport Sketch</b></td><td>Loss sketch for Claims Estimate by Cotality. Up to 25,000 sq ft. up to 2,499 sq ft: $55&ndash;$85, 2,500 &ndash; 4,999 sq ft: $85&ndash;$170, 5,000 &ndash; 9,999 sq ft: $170&ndash;$300, 10,000 &ndash; 25,000 sq ft: $300.</td><td class="price">$55&ndash;$300</td><td>Within minutes of ordering</td></tr><tr><td><b>Property Intelligence Report</b></td><td>Room-by-room measurement report from your scan.</td><td class="price">$35&ndash;$45</td><td>Within 1 business day</td></tr></tbody>
     </table></div>
-    <p class="note">Files need a scan of the property first. The Essential Scan (a Matterport 3D tour plus exterior 360&deg; shots) is $230 up to 2,000 sq ft, $340 for 2,001&ndash;4,000 sq ft, $490 for 4,001&ndash;6,000 sq ft and $700 for 6,001&ndash;8,000 sq ft; larger properties are quoted individually. See the <a href="/matterport-3d-tours-philadelphia/#pricing">Matterport 3D tour pricing</a> or get your exact number with the <a href="/quote/">instant quote</a>.</p>
+    <h3 class="sub-h">CAD file (2D .DWG)</h3>
+    <div class="tbl-wrap"><table aria-label="CAD file prices">
+      <thead><tr><th scope="col">Interior size</th><th scope="col">Architecture</th><th scope="col">+ Furniture</th><th scope="col">+ Electrical</th><th scope="col">+ Furniture + Electrical</th></tr></thead>
+      <tbody><tr><td><b>Up to 1,000 sq ft</b></td><td class="price">$125&ndash;$350</td><td class="price">$155&ndash;$440</td><td class="price">$155&ndash;$440</td><td class="price">$190&ndash;$550</td></tr><tr><td><b>1,001 &ndash; 5,000 sq ft</b></td><td class="price">$350&ndash;$650</td><td class="price">$440&ndash;$830</td><td class="price">$440&ndash;$830</td><td class="price">$550&ndash;$1,050</td></tr><tr><td><b>5,001 &ndash; 10,000 sq ft</b></td><td class="price">$650&ndash;$1,275</td><td class="price">$830&ndash;$1,635</td><td class="price">$830&ndash;$1,635</td><td class="price">$1,050&ndash;$2,075</td></tr><tr><td><b>10,001 &ndash; 25,000 sq ft</b></td><td class="price">$1,275&ndash;$2,475</td><td class="price">$1,635&ndash;$3,195</td><td class="price">$1,635&ndash;$3,195</td><td class="price">$2,075&ndash;$4,075</td></tr><tr><td><b>25,001 &ndash; 50,000 sq ft</b></td><td class="price">$2,475</td><td class="price">$3,195</td><td class="price">$3,195</td><td class="price">$4,075</td></tr><tr><td><b>Over 50,000 sq ft</b></td><td colspan="4">Custom quote</td></tr></tbody>
+    </table></div>
+    <h3 class="sub-h">BIM file (3D Revit model)</h3>
+    <div class="tbl-wrap"><table aria-label="BIM file prices">
+      <thead><tr><th scope="col">Interior size</th><th scope="col">Architecture</th><th scope="col">+ Furniture</th><th scope="col">+ MEP</th><th scope="col">+ MEP + Furniture</th></tr></thead>
+      <tbody><tr><td><b>Up to 1,000 sq ft</b></td><td class="price">$270&ndash;$800</td><td class="price">$445&ndash;$1,100</td><td class="price">$645&ndash;$1,550</td><td class="price">$705&ndash;$1,890</td></tr><tr><td><b>1,001 &ndash; 5,000 sq ft</b></td><td class="price">$800&ndash;$1,800</td><td class="price">$1,100&ndash;$2,150</td><td class="price">$1,550&ndash;$2,500</td><td class="price">$1,890&ndash;$2,850</td></tr><tr><td><b>5,001 &ndash; 10,000 sq ft</b></td><td class="price">$1,800&ndash;$3,575</td><td class="price">$2,150&ndash;$4,450</td><td class="price">$2,500&ndash;$4,975</td><td class="price">$2,850&ndash;$6,025</td></tr><tr><td><b>10,001 &ndash; 25,000 sq ft</b></td><td class="price">$3,575&ndash;$6,875</td><td class="price">$4,450&ndash;$8,915</td><td class="price">$4,975&ndash;$10,275</td><td class="price">$6,025&ndash;$12,315</td></tr><tr><td><b>25,001 &ndash; 50,000 sq ft</b></td><td class="price">$6,875</td><td class="price">$8,915</td><td class="price">$10,275</td><td class="price">$12,315</td></tr><tr><td><b>Over 50,000 sq ft</b></td><td colspan="4">Custom quote</td></tr></tbody>
+    </table></div>
+    <p class="note">Matterport makes these files from your scan and charges for each one, so these are estimates. Matterport measures the interior itself, and its number often comes in 5&ndash;10% higher than room totals. That is why CAD and BIM prices run from your size tier to the next one up. The final price can land a little lower or higher; we order the files you pick once your scan is processed. CAD files are 2D top-down drawings (.DWG); elevations, sections and outdoor site areas are not included, and only the Electrical option adds a reflected ceiling plan. BIM files are 3D Revit models at LOD 200, so an architect can cut sections and elevations from them, but outdoor site areas are not modeled. Balconies and covered patios can be measured and added to Matterport&rsquo;s price.</p>
+    <p class="note">Files need a scan of the property first. Scans run about $180&ndash;$210 up to 1,000 sq ft and are priced by size up to 35,000 sq ft. See the <a href="/matterport-3d-tours-philadelphia/#pricing">Matterport 3D tour pricing</a> or get your number with the <a href="/quote/">instant quote</a>.</p>
   </div>
 </section>
 
@@ -253,17 +299,19 @@
     <p class="sub">What it contains and who usually asks for it</p>
     <div class="prose">
       <h3 class="sub-h">CAD floor plan (DWG/DXF)</h3>
-      <p>2D floor plan drawings delivered as DWG files, with DXF versions, ready to open in the CAD software architects, drafters and contractors already use, such as AutoCAD. From $180, in 3&ndash;5 business days, longer for complex properties.</p>
+      <p>2D floor plan drawings delivered as DWG files, with DXF versions, ready to open in the CAD software architects, drafters and contractors already use, such as AutoCAD. Choose architecture only, or add interior furniture, electrical (outlets, switches, lighting and alarms, plus a reflected ceiling plan), or both. It is a top-down plan: elevations, sections and outdoor site areas are not included. About $125&ndash;$350 up to 1,000 sq ft for architecture only, rising with size; Matterport estimates 3&ndash;8 days.</p>
       <h3 class="sub-h">BIM model (Revit/IFC)</h3>
-      <p>A 3D Building Information Model as a Revit (RVT) or IFC file, for renovation, design or construction planning. BIM files follow Matterport&rsquo;s LOD 200 specification; if you need a different level of detail, ask before you order. From $300, in 2&ndash;7 business days, or 1&ndash;2 weeks for large or complex properties.</p>
+      <p>A 3D Building Information Model as a Revit (RVT) or IFC file, for renovation, design or construction planning. BIM files follow Matterport&rsquo;s LOD 200 specification; if you need a different level of detail, ask before you order. Choose architecture only, or add furniture, MEP (mechanical, electrical and plumbing), or both. Because it is a 3D model, your architect can cut sections and elevations from it; outdoor site areas are not modeled. About $270&ndash;$800 up to 1,000 sq ft for architecture only, rising with size and scope; 2&ndash;7 business days, or 1&ndash;2 weeks for large or complex properties.</p>
       <h3 class="sub-h">E57 point cloud</h3>
-      <p>A standard, high-density raw point cloud for professional point-cloud, CAD and BIM software such as Revit, AutoCAD and ReCap. E57 exports can use depth data out to 100 m, beyond the 20 m used in processed tours. $160, in 1&ndash;2 business days.</p>
+      <p>A standard, high-density raw point cloud for professional point-cloud, CAD and BIM software such as Revit, AutoCAD and ReCap. E57 exports can use depth data out to 100 m, beyond the 20 m used in processed tours. About $135&ndash;$155, in 1&ndash;2 business days.</p>
       <h3 class="sub-h">MatterPak bundle</h3>
-      <p>A bundle with a textured 3D mesh (OBJ/MTL), a point cloud (.xyz) and floor and ceiling plan images, for designers and anyone working in outside 3D or CAD software. $80, in 1&ndash;2 business days.</p>
+      <p>A bundle with a textured 3D mesh (OBJ/MTL), a point cloud (.xyz) and floor and ceiling plan images, for designers and anyone working in outside 3D or CAD software. About $80&ndash;$95, usually within a day.</p>
       <h3 class="sub-h">TruePlan sketch for Xactimate (.SKX)</h3>
-      <p>An insurance and restoration-ready sketch file that opens in Xactimate, often requested by adjusters and restoration contractors. From $140, in 2&ndash;3 business days, up to a week for complex properties. Whether a carrier accepts a particular file is the carrier&rsquo;s decision, so ask your adjuster first. See the <a href="/guides/insurance-restoration/">insurance and restoration guide</a>.</p>
-      <h3 class="sub-h">Measured floor plan and Property Intelligence Report</h3>
-      <p>A measured floor plan ($40, 24&ndash;48 hours) is a picture of the layout with room sizes. The Property Intelligence Report ($40, within 1 business day of processing) is an automated, MLS-ready, room-by-room measurement report from your scan. Both are often requested by agents, owners and adjusters.</p>
+      <p>An insurance and restoration-ready sketch file that opens in Xactimate, often requested by adjusters and restoration contractors. About $225&ndash;$250, in 2&ndash;3 business days, up to a week for complex properties. Whether a carrier accepts a particular file is the carrier&rsquo;s decision, so ask your adjuster first. See the <a href="/guides/insurance-restoration/">insurance and restoration guide</a>.</p>
+      <h3 class="sub-h">Matterport Sketch for Claims Estimate</h3>
+      <p>A loss sketch that goes straight into Claims Estimate by Cotality, delivered within minutes of ordering, for spaces up to 25,000 sq ft. About $55&ndash;$85 for smaller spaces, up to $300 for 10,000&ndash;25,000 sq ft.</p>
+      <h3 class="sub-h">Schematic floor plan and Property Intelligence Report</h3>
+      <p>A schematic floor plan (about $50&ndash;$65, about 2 business days) is a clean picture of the layout with room names and dimensions. The Property Intelligence Report (about $35&ndash;$45, within 1 business day of processing) is an automated, MLS-ready, room-by-room measurement report from your scan. Both are often requested by agents, owners and adjusters.</p>
     </div>
   </div>
 </section>

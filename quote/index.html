@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Instant Real Estate Photo &amp; Matterport Quote | Media Mansion</title>
-<meta name="description" content="See your price in 30 seconds: real estate photography, Matterport 3D tours, floor plans and video in Greater Philadelphia. No email or phone required.">
+<meta name="description" content="See your price in 30 seconds: Matterport 3D scans with free edited photos, floor plans, CAD and BIM files, and video in Greater Philadelphia. No email needed.">
 <link rel="canonical" href="https://mediamansion.com/quote/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#060a0c">
@@ -16,20 +16,21 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://mediamansion.com/quote/">
 <meta property="og:title" content="Instant Real Estate Photo &amp; Matterport Quote | Media Mansion">
-<meta property="og:description" content="See your price in 30 seconds. Real estate photography, Matterport 3D tours, floor plans and video in Greater Philadelphia.">
+<meta property="og:description" content="See your price in 30 seconds: Matterport 3D scans with free photos, floor plans, CAD and BIM files, and video in Greater Philadelphia.">
 <meta property="og:image" content="https://mediamansion.com/img/og-media-mansion-matterport-real-estate-media-philadelphia.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Media Mansion: Matterport 3D tours and real estate photography in Philadelphia">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Instant Real Estate Photo &amp; Matterport Quote | Media Mansion">
-<meta name="twitter:description" content="See your price in 30 seconds. Real estate photography, Matterport 3D tours, floor plans and video in Greater Philadelphia.">
+<meta name="twitter:description" content="See your price in 30 seconds: Matterport 3D scans with free photos, floor plans, CAD and BIM files, and video in Greater Philadelphia.">
 <meta name="twitter:image" content="https://mediamansion.com/img/og-media-mansion-matterport-real-estate-media-philadelphia.jpg">
 <meta name="twitter:image:alt" content="Media Mansion: Matterport 3D tours and real estate photography in Philadelphia">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;1,400&family=Montserrat:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;1,400&family=Montserrat:wght@400;500;600;700&display=swap"></noscript>
+<script src="/js/pricing.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,7 +40,7 @@
       "@id": "https://mediamansion.com/quote/#webpage",
       "url": "https://mediamansion.com/quote/",
       "name": "Instant Real Estate Photo & Matterport Quote | Media Mansion",
-      "description": "See your price in 30 seconds: real estate photography, Matterport 3D tours, floor plans and video in Greater Philadelphia. No email or phone required.",
+      "description": "See your price in 30 seconds: Matterport 3D scans with free edited photos, floor plans, CAD and BIM files, and video in Greater Philadelphia. No email needed.",
       "isPartOf": {
         "@id": "https://mediamansion.com/#website"
       },
@@ -260,6 +261,10 @@ footer{max-width:760px;margin:0 auto;padding:0 20px 120px;font-size:12px;color:v
   .bar .in{padding:10px 16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.sizes.two{grid-template-columns:1fr 1fr}
+.sizes.two .chip:last-child{grid-column:auto}
+.zip.sq input{font-family:var(--display);font-size:30px;letter-spacing:.03em}
+.zip.sq input::-webkit-outer-spin-button,.zip.sq input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 </style>
 </head>
 <body>
@@ -282,190 +287,123 @@ footer{max-width:760px;margin:0 auto;padding:0 20px 120px;font-size:12px;color:v
   <!-- 1 — SIZE -->
   <section class="q" id="q-size">
     <div class="qh"><span class="n">01</span><h2>How big is the property?</h2></div>
-    <p class="hint">A rough guess is fine. Include finished and unfinished space.</p>
-    <div class="sizes" role="radiogroup" aria-label="Property size">
-      <button type="button" class="chip" role="radio" aria-checked="false" data-size="200-2000"><b>Under 2,000</b><small>sq ft</small></button>
-      <button type="button" class="chip" role="radio" aria-checked="false" data-size="2001-4000"><b>2,000–4,000</b><small>sq ft</small></button>
-      <button type="button" class="chip" role="radio" aria-checked="false" data-size="4001-6000"><b>4,000–6,000</b><small>sq ft</small></button>
-      <button type="button" class="chip" role="radio" aria-checked="false" data-size="6001-8000"><b>6,000–8,000</b><small>sq ft</small></button>
-      <button type="button" class="chip" role="radio" aria-checked="false" data-size="8001-15000"><b>8,000+</b><small>sq ft</small></button>
+    <p class="hint">Total interior square footage, finished and unfinished. A close guess is fine.</p>
+    <label class="zip sq"><span class="zl">Sq ft</span><input id="sqft" type="number" inputmode="numeric" min="100" placeholder="e.g. 2400" aria-label="Approximate square footage"></label>
+    <div class="tnote" id="sq-note"></div>
+  </section>
+
+  <!-- 2 — PROPERTY -->
+  <section class="q locked" id="q-prop">
+    <div class="qh"><span class="n">02</span><h2>What kind of property?</h2></div>
+    <div class="sizes two" role="radiogroup" aria-label="Property type" data-pick="type">
+      <button type="button" class="chip" role="radio" aria-checked="false" data-v="res"><b>Residential</b><small>Homes, condos, rentals</small></button>
+      <button type="button" class="chip" role="radio" aria-checked="false" data-v="com"><b>Commercial</b><small>Offices, retail, venues</small></button>
+    </div>
+    <p class="hint" style="margin-top:18px">What should we capture? Same price either way.</p>
+    <div class="sizes two" role="radiogroup" aria-label="Capture type" data-pick="cap">
+      <button type="button" class="chip" role="radio" aria-checked="true" data-v="std"><b>Interior 3D</b><small>+ exterior 360° photos</small></button>
+      <button type="button" class="chip" role="radio" aria-checked="false" data-v="full"><b>Interior + exterior</b><small>both in 3D</small></button>
     </div>
   </section>
 
-  <!-- 2 — PACKAGE -->
-  <section class="q locked" id="q-pkg">
-    <div class="qh"><span class="n">02</span><h2>Pick a package</h2></div>
-    <p class="hint">Or build your own from individual services.</p>
-    <div class="pkgs" role="radiogroup" aria-label="Package">
-      <button type="button" class="pkg" role="radio" aria-checked="false" data-pkg="ess">
-        <img width="800" height="450" src="/img/package-essential-photos.webp" alt="Essential Photos package: HDR listing photography of a bedroom" loading="lazy" onerror="this.remove()">
-        <span class="pb"><span class="pt"><span class="pn">Essential Photos</span><span class="pp" data-price="ess"></span></span>
-        <span class="pi">30 photos · floor plan · property website</span></span>
-      </button>
-      <button type="button" class="pkg" role="radio" aria-checked="false" data-pkg="escan">
-        <img width="800" height="450" src="/img/package-essential-scan.webp" alt="Essential Scan package: Matterport 3D dollhouse view of a home" loading="lazy" onerror="this.remove()">
-        <span class="pb"><span class="pt"><span class="pn">Essential Scan</span><span class="pp" data-price="escan"></span></span>
-        <span class="pi">Matterport 3D tour · exterior 360° shots</span></span>
-      </button>
-      <button type="button" class="pkg" role="radio" aria-checked="false" data-pkg="sig">
-        <span class="tag">Most popular</span>
-        <img width="800" height="533" src="/img/package-premier-combo.webp" alt="Premier Combo package: luxury minimalist home interior" loading="lazy" onerror="this.remove()">
-        <span class="pb"><span class="pt"><span class="pn">Premier Combo</span><span class="pp" data-price="sig"></span></span>
-        <span class="pi">35 photos · 3D tour · floor plan · website</span></span>
-      </button>
-      <button type="button" class="pkg" role="radio" aria-checked="false" data-pkg="del">
-        <img width="800" height="533" src="/img/package-deluxe-bundle.webp" alt="Deluxe Bundle package sample" loading="lazy" onerror="this.remove()">
-        <span class="pb"><span class="pt"><span class="pn">Deluxe Bundle</span><span class="pp" data-price="del"></span></span>
-        <span class="pi">Premier Combo + social kit, 2 virtual dusk photos, vertical reel</span></span>
-      </button>
-      <button type="button" class="pkg own" role="radio" aria-checked="false" data-pkg="own">
-        <span class="ic" aria-hidden="true">+</span>
-        <span class="pb"><span class="pn">Build my own</span><span class="pi">Pick just the services you need</span></span>
-      </button>
-    </div>
-    <p class="pkg-note" id="pkg-custom-note" hidden>This package is quoted individually for properties over 8,000 sq ft. We'll send a custom quote, and nothing is charged until you approve it.</p>
-  </section>
-
-  <!-- 3 — ADD-ONS & À LA CARTE -->
+  <!-- 3 — EXTRAS -->
   <section class="q locked" id="q-add">
-    <div class="qh"><span class="n">03</span><h2 id="add-title">Add-ons &amp; à la carte</h2><span class="opt-tag" id="add-opt">Optional</span></div>
-    <p class="hint" id="add-hint">Add individual services. Anything already in your package is marked and can't be double-added.</p>
+    <div class="qh"><span class="n">03</span><h2>Photos &amp; extras</h2><span class="opt-tag">Optional</span></div>
+    <p class="hint">Photos come from your scan, so they're free. Everything else is optional.</p>
 
-    <!-- Photography -->
-    <div class="acc" data-acc="photo">
-      <button class="acc-h" type="button" aria-expanded="false"><span class="al"><span class="at">Photography</span><span class="ax">Extra listing photos</span></span><span class="badge" hidden></span><span class="ai">+</span></button>
-      <div class="acc-b">
-        <p class="note ok top" id="photo-pkg-note" hidden></p>
-        <div class="opt-group" data-radio="photos" role="radiogroup" aria-label="Photo count">
-          <div class="opt" tabindex="0" role="radio" data-value="15"><span class="ol"><span class="on" data-base="15 photos">15 photos</span></span><span class="op" data-photo="15"></span></div>
-          <div class="opt" tabindex="0" role="radio" data-value="25"><span class="ol"><span class="on" data-base="25 photos">25 photos</span></span><span class="op" data-photo="25"></span></div>
-          <div class="opt" tabindex="0" role="radio" data-value="35"><span class="ol"><span class="on" data-base="35 photos">35 photos</span></span><span class="op" data-photo="35"></span></div>
-          <div class="opt" tabindex="0" role="radio" data-value="50"><span class="ol"><span class="on" data-base="50 photos">50 photos</span></span><span class="op" data-photo="50"></span></div>
-          <div class="opt" tabindex="0" role="radio" data-value="65"><span class="ol"><span class="on" data-base="65 photos">65 photos</span><span class="od">Recommended for large homes</span></span><span class="op" data-photo="65"></span></div>
-        </div>
-        <p class="note">Click a selected option again to clear it.</p>
-      </div>
+    <div class="opt-group" data-radio="photos" role="radiogroup" aria-label="Photos" style="margin-bottom:14px">
+      <div class="opt selected" tabindex="0" role="radio" data-value="pull"><span class="ol"><span class="on">Pull and edit photos for me</span><span class="od">25–35 edited photos from your scan, sized for the MLS</span></span><span class="op" style="color:var(--green)">Free</span></div>
+      <div class="opt" tabindex="0" role="radio" data-value="self"><span class="ol"><span class="on">I'll take my own from the 3D tour</span></span><span class="op" style="color:var(--green)">Free</span></div>
     </div>
 
-    <!-- Video -->
     <div class="acc" data-acc="video">
-      <button class="acc-h" type="button" aria-expanded="false"><span class="al"><span class="at">Video</span><span class="ax">Walkthrough videos &amp; reels</span></span><span class="badge" hidden></span><span class="ai">+</span></button>
+      <button class="acc-h" type="button" aria-expanded="false"><span class="al"><span class="at">Video</span><span class="ax">Walkthrough reels &amp; full videos</span></span><span class="badge" hidden></span><span class="ai">+</span></button>
       <div class="acc-b">
+        <p class="note top">Ranges cover shooting and editing time for your property's size.</p>
         <div class="opt-group">
           <div>
-            <label class="opt"><input type="checkbox" data-cb="vvt"><span class="ol"><span class="on">Simple walk-through video</span><span class="od">30–60 sec, light edit, single continuous flow. One format included.</span></span><span class="op" id="vvt-price"></span></label>
-            <div class="slide" id="fmt-slide">
-              <div class="slide-in">
-                <label class="fl" for="fmt">Format</label>
-                <select class="fs" id="fmt"><option value="">Select a format</option><option value="vertical">Vertical</option><option value="horizontal">Horizontal / landscape</option><option value="both">Both (+$45)</option></select>
-              </div>
-            </div>
+            <label class="opt"><input type="checkbox" data-cb="reel"><span class="ol"><span class="on">Walkthrough reel</span><span class="od">30–60 sec, one continuous flow, light edit</span></span><span class="op" id="reel-price"></span></label>
+            <div class="slide" id="fmt-slide"><div class="slide-in">
+              <label class="fl" for="fmt">Format</label>
+              <select class="fs" id="fmt"><option value="">Select a format</option><option value="vertical">Vertical</option><option value="horizontal">Horizontal / landscape</option><option value="both">Both</option></select>
+            </div></div>
           </div>
-          <label class="opt"><input type="checkbox" data-cb="fwv"><span class="ol"><span class="on">Full walkthrough video</span><span class="od" id="fwv-desc">Multi-room, professionally edited — transitions, color grading, music. Priced by property size.</span></span><span class="op" id="fwv-price"></span></label>
+          <label class="opt"><input type="checkbox" data-cb="full"><span class="ol"><span class="on">Full walkthrough video</span><span class="od">1–3 min, multi-room, edited with transitions, color grading and music</span></span><span class="op" id="full-price"></span></label>
         </div>
       </div>
     </div>
 
-    <!-- 3D & floor plans -->
-    <div class="acc" data-acc="3d">
-      <button class="acc-h" type="button" aria-expanded="false"><span class="al"><span class="at">3D Tours &amp; Floor Plans</span><span class="ax">Matterport &amp; measured plans</span></span><span class="badge" hidden></span><span class="ai">+</span></button>
+    <div class="acc" data-acc="files">
+      <button class="acc-h" type="button" aria-expanded="false"><span class="al"><span class="at">Floor Plans &amp; Files</span><span class="ax">Floor plans, CAD, BIM, point clouds, insurance sketches</span></span><span class="badge" hidden></span><span class="ai">+</span></button>
       <div class="acc-b">
-        <p class="note top">The Matterport 3D tour is also part of the Essential Scan, Premier Combo, and Deluxe packages above.</p>
+        <p class="note top info">Matterport makes these from your scan and charges for each one. Prices are estimates: Matterport measures the interior itself (often 5–10% more than room totals), so the final price can land a little lower or higher. Ranges run from your size tier to the next one up.</p>
         <div class="opt-group">
-          <label class="opt" data-inc="tour"><input type="checkbox" data-cb="tour"><span class="ol"><span class="on">Matterport 3D tour</span><span class="od">Interactive 3D walkthrough of the property, plus exterior 360° shots. Hosted 90 days — $20/mo after.</span></span><span class="op" id="tour-price"></span></label>
-          <label class="opt" data-inc="fp"><input type="checkbox" data-cb="fp"><span class="ol"><span class="on">Measured floor plan</span><span class="od">Professional measured plan of the property. Delivered in 24–48 hrs. Rush available below.</span></span><span class="op">$40</span></label>
+          <label class="opt"><input type="checkbox" data-cb="fp"><span class="ol"><span class="on">Schematic floor plan</span><span class="od">2D plan with room names and dimensions. Up to 25,000 sq ft.</span></span><span class="op" data-file="fp"></span></label>
+          <div>
+            <label class="opt"><input type="checkbox" data-cb="cad"><span class="ol"><span class="on">CAD file (2D .DWG)</span><span class="od">Top-down drawing for AutoCAD. No elevations, sections or outdoor site areas.</span></span><span class="op" data-file="cad"></span></label>
+            <div class="slide" id="cad-slide"><div class="slide-in"><label class="fl" for="cad-scope">Include</label>
+              <select class="fs" id="cad-scope"><option value="arch">Architecture only</option><option value="furniture">+ interior furniture</option><option value="electrical">+ electrical (adds ceiling plan)</option><option value="all">+ furniture + electrical</option></select></div></div>
+          </div>
+          <div>
+            <label class="opt"><input type="checkbox" data-cb="bim"><span class="ol"><span class="on">BIM file (3D Revit model)</span><span class="od">LOD 200 model; your architect can cut sections and elevations from it. No outdoor site areas.</span></span><span class="op" data-file="bim"></span></label>
+            <div class="slide" id="bim-slide"><div class="slide-in"><label class="fl" for="bim-scope">Include</label>
+              <select class="fs" id="bim-scope"><option value="arch">Architecture only</option><option value="furniture">+ furniture</option><option value="mep">+ MEP</option><option value="all">+ MEP + furniture</option></select></div></div>
+          </div>
+          <label class="opt"><input type="checkbox" data-cb="e57"><span class="ol"><span class="on">E57 point cloud</span></span><span class="op" data-file="e57"></span></label>
+          <label class="opt"><input type="checkbox" data-cb="matterpak"><span class="ol"><span class="on">MatterPak bundle</span></span><span class="op" data-file="matterpak"></span></label>
+          <label class="opt"><input type="checkbox" data-cb="trueplan"><span class="ol"><span class="on">TruePlan for Xactimate</span></span><span class="op" data-file="trueplan"></span></label>
+          <label class="opt"><input type="checkbox" data-cb="sketch"><span class="ol"><span class="on">Matterport Sketch (Claims Estimate)</span><span class="od">Up to 25,000 sq ft</span></span><span class="op" data-file="sketch"></span></label>
+          <label class="opt"><input type="checkbox" data-cb="pireport"><span class="ol"><span class="on">Property Intelligence Report</span></span><span class="op" data-file="pireport"></span></label>
         </div>
       </div>
     </div>
 
-    <!-- Editing -->
     <div class="acc" data-acc="edit">
-      <button class="acc-h" type="button" aria-expanded="false"><span class="al"><span class="at">Editing</span><span class="ax">Virtual dusk &amp; video editing</span></span><span class="badge" hidden></span><span class="ai">+</span></button>
+      <button class="acc-h" type="button" aria-expanded="false"><span class="al"><span class="at">Editing &amp; Staging</span><span class="ax">Virtual dusk, staging, video editing</span></span><span class="badge" hidden></span><span class="ai">+</span></button>
       <div class="acc-b">
-        <p class="note lbl">Photo editing</p>
         <div class="opt-group">
           <div>
-            <label class="opt"><input type="checkbox" data-cb="dusk"><span class="ol"><span class="on">Virtual dusk</span><span class="od">Daytime exterior converted to a twilight look. Priced per photo.</span></span><span class="op">$30<small>/photo</small></span></label>
-            <div class="slide" id="dusk-slide">
-              <div class="qty"><span class="ql">Photos</span><button type="button" data-qty="duskQty" data-d="-1" aria-label="Fewer">−</button><output data-out="duskQty">1</output><button type="button" data-qty="duskQty" data-d="1" aria-label="More">+</button><span class="qt" id="dusk-total"></span></div>
-            </div>
+            <label class="opt"><input type="checkbox" data-cb="dusk"><span class="ol"><span class="on">Virtual dusk</span><span class="od">Daytime exterior turned into a twilight look</span></span><span class="op">$30<small>/photo</small></span></label>
+            <div class="slide" id="dusk-slide"><div class="qty"><span class="ql">Photos</span><button type="button" data-qty="duskQty" data-d="-1" aria-label="Fewer">−</button><output data-out="duskQty">1</output><button type="button" data-qty="duskQty" data-d="1" aria-label="More">+</button><span class="qt" id="dusk-total"></span></div></div>
           </div>
         </div>
-        <p class="note lbl">Video editing</p>
-        <p class="note top">For footage you've already shot. Pick a tier:</p>
-        <div class="opt-group" data-radio="videdit" role="radiogroup" aria-label="Video editing tier">
-          <div class="opt" tabindex="0" role="radio" data-value="short60"><span class="ol"><span class="on">Up to 60 seconds</span><span class="od">Edited to your desired format — social, walkthrough, or custom</span></span><span class="op">$80</span></div>
-          <div class="opt" tabindex="0" role="radio" data-value="1to3"><span class="ol"><span class="on">1–3 minutes</span><span class="od">Edited to your desired format — social, walkthrough, or custom</span></span><span class="op">$150</span></div>
-          <div class="opt" tabindex="0" role="radio" data-value="4to10"><span class="ol"><span class="on">4–10 minutes</span><span class="od">Longer footage, fully edited — final price confirmed after we review it</span></span><span class="op">From $250</span></div>
+        <p class="note lbl">Virtual staging</p>
+        <div class="opt-group" data-radio="stage" data-toggle="1" role="radiogroup" aria-label="Virtual staging">
+          <div class="opt" tabindex="0" role="radio" data-value="stage"><span class="ol"><span class="on">Virtual staging</span></span><span class="op">$35<small>/image</small></span></div>
+          <div class="opt" tabindex="0" role="radio" data-value="clutter"><span class="ol"><span class="on">Clutter removal</span></span><span class="op">$25<small>/image</small></span></div>
+          <div class="opt" tabindex="0" role="radio" data-value="both"><span class="ol"><span class="on">Staging + clutter removal</span></span><span class="op">$50<small>/image</small></span></div>
         </div>
-        <div class="slide" id="videdit-slide"><p class="note info" id="videdit-info"></p></div>
+        <div class="slide" id="stage-slide"><div class="qty"><span class="ql">Images</span><button type="button" data-qty="stageQty" data-d="-1" aria-label="Fewer">−</button><output data-out="stageQty">1</output><button type="button" data-qty="stageQty" data-d="1" aria-label="More">+</button><span class="qt" id="stage-total"></span></div></div>
+        <p class="note lbl">Video editing (your footage)</p>
+        <div class="opt-group" data-radio="videdit" data-toggle="1" role="radiogroup" aria-label="Video editing">
+          <div class="opt" tabindex="0" role="radio" data-value="short60"><span class="ol"><span class="on">Up to 60 seconds</span></span><span class="op">$80</span></div>
+          <div class="opt" tabindex="0" role="radio" data-value="1to3"><span class="ol"><span class="on">1–3 minutes</span></span><span class="op">$150</span></div>
+          <div class="opt" tabindex="0" role="radio" data-value="4to10"><span class="ol"><span class="on">4–10 minutes</span></span><span class="op">$250–$400</span></div>
+        </div>
+        <p class="note">Click a selected option again to clear it.</p>
       </div>
     </div>
 
-    <!-- Marketing -->
     <div class="acc" data-acc="mkt">
-      <button class="acc-h" type="button" aria-expanded="false"><span class="al"><span class="at">Marketing</span><span class="ax">Social kit &amp; property website</span></span><span class="badge" hidden></span><span class="ai">+</span></button>
+      <button class="acc-h" type="button" aria-expanded="false"><span class="al"><span class="at">Marketing &amp; Rush</span><span class="ax">Social kit, website, rush, holidays</span></span><span class="badge" hidden></span><span class="ai">+</span></button>
       <div class="acc-b">
-        <p class="note ok top" id="mkt-note" hidden>Already included in your package selection.</p>
-        <div class="opt-group" data-radio="mkt" role="radiogroup" aria-label="Marketing option">
-          <div class="opt" tabindex="0" role="radio" data-value="kit"><span class="ol"><span class="on">Social media kit</span><span class="od">Custom-edited social reels, branded tiles, and digital flyers from your listing media</span></span><span class="op">$85</span></div>
-          <div class="opt" tabindex="0" role="radio" data-value="website"><span class="ol"><span class="on">Property website</span><span class="od">Dedicated single-property site. Hosted 90 days — $10/mo after.</span></span><span class="op">$40</span></div>
-          <div class="opt" tabindex="0" role="radio" data-value="bundle"><span class="ol"><span class="on">Social media kit + property website</span><span class="od">Both together — $15 less than separately. Site hosted 90 days — $10/mo after.</span></span><span class="op">$110</span></div>
+        <div class="opt-group" data-radio="mkt" data-toggle="1" role="radiogroup" aria-label="Marketing option">
+          <div class="opt" tabindex="0" role="radio" data-value="kit"><span class="ol"><span class="on">Social media kit</span></span><span class="op">$85</span></div>
+          <div class="opt" tabindex="0" role="radio" data-value="website"><span class="ol"><span class="on">Property website</span><span class="od">Hosted 90 days, then $10/mo</span></span><span class="op">$40</span></div>
+          <div class="opt" tabindex="0" role="radio" data-value="bundle"><span class="ol"><span class="on">Social kit + website</span></span><span class="op">$110</span></div>
         </div>
-        <p class="note">Click a selected option again to clear it.</p>
-      </div>
-    </div>
-
-    <!-- Virtual staging -->
-    <div class="acc" data-acc="stage">
-      <button class="acc-h" type="button" aria-expanded="false"><span class="al"><span class="at">Virtual Staging</span><span class="ax">AI staging &amp; clutter removal</span></span><span class="badge" hidden></span><span class="ai">+</span></button>
-      <div class="acc-b">
-        <p class="note top">Choose one service, then set how many images. Each angle of a room counts as one image. 1–2 days to process.</p>
-        <div class="opt-group" data-radio="stage" role="radiogroup" aria-label="Virtual staging option">
-          <div class="opt" tabindex="0" role="radio" data-value="stage"><span class="ol"><span class="on">Virtual staging</span><span class="od">AI-furnished staging for empty or under-furnished rooms</span></span><span class="op">$35<small>/image</small></span></div>
-          <div class="opt" tabindex="0" role="radio" data-value="clutter"><span class="ol"><span class="on">Clutter removal</span><span class="od">Digitally remove clutter, personal items, and mess — no staging added</span></span><span class="op">$25<small>/image</small></span></div>
-          <div class="opt" tabindex="0" role="radio" data-value="both"><span class="ol"><span class="on">Virtual staging + clutter removal</span><span class="od">Full transformation — clutter removed and professionally staged</span></span><span class="op">$50<small>/image</small></span></div>
-        </div>
-        <div class="slide" id="stage-slide">
-          <div class="qty"><span class="ql">Images</span><button type="button" data-qty="stageQty" data-d="-1" aria-label="Fewer">−</button><output data-out="stageQty">1</output><button type="button" data-qty="stageQty" data-d="1" aria-label="More">+</button><span class="qt" id="stage-total"></span></div>
-        </div>
-        <p class="note">Click a selected option again to clear it.</p>
-      </div>
-    </div>
-
-    <!-- Scheduling & rush -->
-    <div class="acc" data-acc="rush">
-      <button class="acc-h" type="button" aria-expanded="false"><span class="al"><span class="at">Scheduling &amp; Rush</span><span class="ax">Faster delivery &amp; holiday dates</span></span><span class="badge" hidden></span><span class="ai">+</span></button>
-      <div class="acc-b">
-        <div class="opt-group">
-          <label class="opt"><input type="checkbox" data-cb="rush"><span class="ol"><span class="on">Rush delivery — under 24 hours</span><span class="od">Photos and floor plan delivered within 24 hrs of the shoot. Does not expedite video, Matterport/3D tours, websites, or technical files.</span></span><span class="op"><span class="plus">+</span>$75</span></label>
-          <label class="opt"><input type="checkbox" data-cb="holiday"><span class="ol"><span class="on">Holiday booking</span><span class="od">Appointments on select major U.S. holidays. We'll confirm availability before your appointment.</span></span><span class="op"><span class="plus">+</span>$100</span></label>
+        <div class="opt-group" style="margin-top:12px">
+          <label class="opt"><input type="checkbox" data-cb="rush"><span class="ol"><span class="on">Rush delivery, under 24 hours</span><span class="od">Photos and floor plan only</span></span><span class="op"><span class="plus">+</span>$75</span></label>
+          <label class="opt"><input type="checkbox" data-cb="holiday"><span class="ol"><span class="on">Holiday booking</span></span><span class="op"><span class="plus">+</span>$100</span></label>
         </div>
       </div>
     </div>
-
-    <!-- Technical -->
-    <div class="acc" data-acc="tech">
-      <button class="acc-h" type="button" aria-expanded="false"><span class="al"><span class="at">Professional / Technical Deliverables</span><span class="ax">CAD, BIM, point cloud, Xactimate</span></span><span class="badge" hidden></span><span class="ai">+</span></button>
-      <div class="acc-b">
-        <p class="note top">Ordered per project after your scan and not part of the standard delivery window. Turnaround is in business days, starting once your scan is processed.</p>
-        <div class="opt-group">
-          <label class="opt"><input type="checkbox" data-cb="matterpak"><span class="ol"><span class="on">MatterPak bundle</span><span class="od">Textured mesh, point cloud, and floor/ceiling plan images for outside 3D or CAD software. 1–2 business days.</span></span><span class="op">$80</span></label>
-          <label class="opt"><input type="checkbox" data-cb="e57"><span class="ol"><span class="on">E57 point cloud export</span><span class="od">High-density raw point cloud for professional CAD/BIM software (Revit, AutoCAD, ReCap). 1–2 business days.</span></span><span class="op">$160</span></label>
-          <label class="opt"><input type="checkbox" data-cb="cad"><span class="ol"><span class="on">CAD file (DWG/DXF)</span><span class="od">2D CAD floor plan file, ready for architects and designers. 3–5 business days; longer for complex properties.</span></span><span class="op">From $180</span></label>
-          <label class="opt"><input type="checkbox" data-cb="bim"><span class="ol"><span class="on">BIM file (Revit/IFC)</span><span class="od">Full Building Information Model for renovation, design, or construction planning. 2–7 business days; 1–2 weeks for large/complex properties.</span></span><span class="op">From $300</span></label>
-          <label class="opt"><input type="checkbox" data-cb="trueplan"><span class="ol"><span class="on">TruePlan (Xactimate sketch file)</span><span class="od">Insurance/restoration-ready .SKX sketch file, compatible with Xactimate. 2–3 business days, up to a week for complex properties.</span></span><span class="op">From $140</span></label>
-          <label class="opt"><input type="checkbox" data-cb="pireport"><span class="ol"><span class="on">Property Intelligence Report</span><span class="od">Automated MLS-ready measurement and room-by-room report from your scan. Within 1 business day of processing.</span></span><span class="op">$40</span></label>
-        </div>
-      </div>
-    </div>
-
   </section>
 
-  <!-- 4 — TRAVEL (optional) -->
+  <!-- 4 — TRAVEL -->
   <section class="q locked" id="q-zip">
     <div class="qh"><span class="n">04</span><h2>Property ZIP</h2><span class="opt-tag">Optional</span></div>
-    <p class="hint">Travel is free within 50 miles of our Philadelphia base (ZIP 19144); beyond that it’s $1.25 per one-way mile. Add a ZIP code to check.</p>
+    <p class="hint">Travel is free within 50 miles of our East Falls, Philadelphia base; beyond that it's $1.25 per one-way mile.</p>
     <label class="zip"><span class="zl">ZIP</span><input id="zip" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="e.g. 19103" aria-label="Property ZIP code"></label>
     <div class="tnote" id="tnote" aria-live="polite"></div>
   </section>
@@ -473,13 +411,13 @@ footer{max-width:760px;margin:0 auto;padding:0 20px 120px;font-size:12px;color:v
   <!-- RESULT -->
   <section class="result pending" id="result" aria-live="polite">
     <div class="micro lbl">Your estimate</div>
-    <div class="big small" id="total">Pick a size</div>
+    <div class="big small" id="total">Enter a size</div>
     <div class="sub" id="total-sub">Start with step 1 above.</div>
     <ul class="lines" id="lines"></ul>
     <div class="custom" id="custom" hidden></div>
     <p class="fine" id="fine"></p>
     <div class="ctas">
-      <a class="btn solid" id="book" href="https://mediamansion.com/booking/">Book this shoot
+      <a class="btn solid" id="book" href="https://mediamansion.com/booking/">Book this scan
         <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M0 6h22M17 1l5 5-5 5"/></svg></a>
       <a class="btn" href="https://mediamansion.com/#contact">Ask a question</a>
       <a class="btn" href="https://mediamansion.com/">Back to home</a>
@@ -488,7 +426,7 @@ footer{max-width:760px;margin:0 auto;padding:0 20px 120px;font-size:12px;color:v
   </section>
 </main>
 
-<footer>Estimate based on current Media Mansion pricing. Your final price is confirmed when you book.<br><a href="/privacy/" style="text-decoration:underline">Privacy</a> &middot; <a href="/terms/" style="text-decoration:underline">Terms</a></footer>
+<footer>Estimate based on current Media Mansion pricing. Matterport file prices are estimates set by Matterport.<br><a href="/privacy/" style="text-decoration:underline">Privacy</a> &middot; <a href="/terms/" style="text-decoration:underline">Terms</a></footer>
 
 <div class="bar" id="bar" aria-hidden="true">
   <div class="in">
@@ -499,386 +437,184 @@ footer{max-width:760px;margin:0 auto;padding:0 20px 120px;font-size:12px;color:v
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-/* ============================================================
-   PRICING — copied from the booking page. If prices change there,
-   change them here too.
-   ============================================================ */
 const BOOKING_URL = 'https://mediamansion.com/booking/';
-const BIG = '8001-15000';
-const VVT_PRICE = {'200-2000':110,'2001-4000':120,'4001-6000':130,'6001-8000':140,'8001-15000':160};
-const VVT_BOTH_FMT_FEE = 45;
-const FWV_PRICE = {'200-2000':265,'2001-4000':315,'4001-6000':390,'6001-8000':475};
-const PHOTO_PRICE = {
-  15:{'200-2000':99,'2001-4000':105,'4001-6000':110,'6001-8000':115,'8001-15000':125},
-  25:{'200-2000':120,'2001-4000':130,'4001-6000':140,'6001-8000':150,'8001-15000':160},
-  35:{'200-2000':145,'2001-4000':155,'4001-6000':165,'6001-8000':175,'8001-15000':185},
-  50:{'200-2000':200,'2001-4000':210,'4001-6000':220,'6001-8000':235,'8001-15000':250},
-  65:{'200-2000':250,'2001-4000':260,'4001-6000':275,'6001-8000':290,'8001-15000':310},
-};
-const PKG = {
-  ess:  {'200-2000':220,'2001-4000':240,'4001-6000':260,'6001-8000':285,'8001-15000':null},
-  escan:{'200-2000':230,'2001-4000':340,'4001-6000':490,'6001-8000':700,'8001-15000':null},
-  sig:  {'200-2000':360,'2001-4000':470,'4001-6000':600,'6001-8000':790,'8001-15000':null},
-  del:  {'200-2000':590,'2001-4000':705,'4001-6000':840,'6001-8000':1030,'8001-15000':null},
-};
-const PKG_NAME = {ess:'Essential Photos', escan:'Essential Scan', sig:'Premier Combo', del:'Deluxe Bundle'};
-const PKG_PHOTOS = {ess:30, sig:35, del:35};
-const PKG_INCLUDES = {
-  ess:['30 listing photos','Measured floor plan','Property website','24–48 hr delivery'],
-  escan:['Matterport 3D tour','Exterior 360° shots','24–48 hr delivery'],
-  sig:['35 listing photos','Measured floor plan','Matterport 3D tour','Exterior 360° shots','Property website','48 hr delivery'],
-  del:['35 listing photos','Measured floor plan','Matterport 3D tour','Exterior 360° shots','Property website','Social media kit','2 virtual dusk photos','1 vertical walkthrough reel','48 hr delivery'],
-};
-const PRICE = {
-  fp:40, matterpak:80, e57:160, cad:180, bim:300, trueplan:140, pireport:40,
-  kit:85, website:40, kitBundle:110,
-  vdusk:30, videdit:{short60:80,'1to3':150,'4to10':250},
-  rush:75, holiday:100,
-};
-const STAGE_UNIT = {stage:35, clutter:25, both:50};
-const STAGE_NAME = {stage:'Virtual staging', clutter:'Clutter removal', both:'Staging + clutter removal'};
-const VIDEDIT_MSG = {
-  short60:"Once your booking is confirmed, we'll reach out within 48 hours to gather your footage and begin editing your up-to-60-second video.",
-  '1to3':"Once your booking is confirmed, we'll reach out within 48 hours to gather your footage and begin editing your 1–3 minute video.",
-  '4to10':"Once your booking is confirmed, we'll reach out within 48 hours to gather your footage. Edits over 3 minutes start at $250 — we'll confirm the final price after reviewing the footage, before any editing begins."
-};
+const P = window.MM_PRICING;
+const T = P.TRAVEL;
 
-/* travel — same rules as booking page */
-const ORIGIN_LAT=40.0275, ORIGIN_LON=-75.1817; // ZIP 19144
-const TRAVEL_FREE_MILES=50, TRAVEL_RATE_PER_MILE=1.25, TRAVEL_MAX_SEC=16200;
-const travelFeeFor = miles => Math.ceil((miles*TRAVEL_RATE_PER_MILE)/5)*5;
-
-/* ============================================================ STATE */
-const BOOL_KEYS = ['vvt','fwv','tour','fp','dusk','rush','holiday','matterpak','e57','cad','bim','trueplan','pireport'];
-const Q = {size:null, pkg:null, photos:'', fmt:'', duskQty:1, videdit:'', mkt:'', stage:'', stageQty:1,
+const Q = {sqft:0, type:'', cap:'std', photos:'pull', fmt:'', duskQty:1, stage:'', stageQty:1, videdit:'', mkt:'',
            zip:'', travelFee:0, travelMiles:0};
+const BOOL_KEYS=['reel','full','fp','cad','bim','e57','matterpak','trueplan','sketch','pireport','dusk','rush','holiday'];
 BOOL_KEYS.forEach(k=>Q[k]=false);
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-const fmt = n => '$'+Math.round(n).toLocaleString('en-US');
+const fmt = n => P.money(n, Math.round(n*100)%100!==0);
+const fmtR = (lo,hi) => lo===hi ? fmt(lo) : fmt(lo)+'–'+fmt(hi);
+const STAGE={stage:['Virtual staging',P.FIXED.stage],clutter:['Clutter removal',P.FIXED.clutter],both:['Staging + clutter removal',P.FIXED.stageClutter]};
+const MKT={kit:['Social media kit',P.FIXED.kit],website:['Property website',P.FIXED.website],bundle:['Social kit + website',P.FIXED.kitBundle]};
+const VIDEDIT={short60:['Video editing, up to 60 sec',P.FLAT.videdit_short60],'1to3':['Video editing, 1–3 min',P.FLAT.videdit_1to3],'4to10':['Video editing, 4–10 min',P.FLAT.videdit_4to10]};
+const FILE_NAME={fp:'Schematic floor plan',cad:'CAD file',bim:'BIM file',e57:'E57 point cloud',matterpak:'MatterPak bundle',trueplan:'TruePlan for Xactimate',sketch:'Matterport Sketch',pireport:'Property Intelligence Report'};
+const ACC_KEYS={video:['reel','full'],files:['fp','cad','bim','e57','matterpak','trueplan','sketch','pireport'],edit:['dusk','stage','videdit'],mkt:['mkt','rush','holiday']};
 
-/* What each package already includes (same rules as booking) */
-const realPkg = () => ['ess','escan','sig','del'].includes(Q.pkg) ? Q.pkg : null;
-const inc = {
-  tour: () => ['escan','sig','del'].includes(Q.pkg),
-  fp:   () => ['ess','sig','del'].includes(Q.pkg),
-  web:  () => ['ess','sig','del'].includes(Q.pkg),
-  kit:  () => Q.pkg==='del',
-};
-const isBig = () => Q.size===BIG;
-
-/* drop anything the current package already covers */
-function dedupe(){
-  if(inc.tour()) Q.tour=false;
-  if(inc.fp()) Q.fp=false;
-  if(Q.mkt==='kit' && inc.kit()) Q.mkt='';
-  if(Q.mkt==='website' && inc.web()) Q.mkt='';
-  if(Q.mkt==='bundle' && (inc.kit()||inc.web())) Q.mkt='';
-  if(!Q.vvt) Q.fmt='';
-}
-
-/* ============================================================ CALC  (mirrors booking calcTotal) */
-function calc(){
-  const s = Q.size, lines = [], custom = [];
-  if(!s || !Q.pkg) return null;
-  let pkgLine = null;
-  const pk = realPkg();
-
-  if(pk){
-    const p = PKG[pk][s];
-    pkgLine = {n:PKG_NAME[pk]+' package', p:p||0, label:p==null?'Custom quote':null, inc:PKG_INCLUDES[pk]};
-    if(p==null) custom.push(PKG_NAME[pk]+' package');
-  }
-  if(Q.photos){
-    const c = +Q.photos;
-    lines.push({n: PKG_PHOTOS[pk] ? `${c} additional photos` : `${c} listing photos`, p:PHOTO_PRICE[c][s]});
-  }
-  if(Q.mkt==='kit') lines.push({n:'Social media kit', p:PRICE.kit});
-  else if(Q.mkt==='website') lines.push({n:'Property website', p:PRICE.website});
-  else if(Q.mkt==='bundle') lines.push({n:'Social media kit + property website', p:PRICE.kitBundle});
-
-  if(Q.vvt){
-    lines.push({n:'Simple walk-through video (30–60 sec)', p:VVT_PRICE[s]});
-    if(Q.fmt==='both') lines.push({n:'Vertical + horizontal cuts', p:VVT_BOTH_FMT_FEE, sub:true});
-  }
-  if(Q.fwv){
-    if(isBig()){ lines.push({n:'Full walkthrough video', p:0, label:'Custom quote'}); custom.push('Full walkthrough video'); }
-    else lines.push({n:'Full walkthrough video', p:FWV_PRICE[s]});
-  }
-  if(Q.rush) lines.push({n:'Rush delivery — under 24 hrs', p:PRICE.rush});
-  if(Q.holiday) lines.push({n:'Holiday booking', p:PRICE.holiday});
-  if(Q.tour){
-    const p = PKG.escan[s];
-    if(p==null){ lines.push({n:'Matterport 3D tour', p:0, label:'Custom quote'}); custom.push('Matterport 3D tour'); }
-    else lines.push({n:'Matterport 3D tour', p});
-  }
-  if(Q.fp) lines.push({n:'Measured floor plan', p:PRICE.fp});
-  if(Q.matterpak) lines.push({n:'MatterPak bundle', p:PRICE.matterpak});
-  if(Q.e57) lines.push({n:'E57 point cloud export', p:PRICE.e57});
-  if(Q.cad) lines.push({n:'CAD file (DWG/DXF)', p:PRICE.cad, label:'From '+fmt(PRICE.cad), from:true});
-  if(Q.bim) lines.push({n:'BIM file (Revit/IFC)', p:PRICE.bim, label:'From '+fmt(PRICE.bim), from:true});
-  if(Q.trueplan) lines.push({n:'TruePlan (Xactimate sketch)', p:PRICE.trueplan, label:'From '+fmt(PRICE.trueplan), from:true});
-  if(Q.pireport) lines.push({n:'Property Intelligence Report', p:PRICE.pireport});
-  if(Q.dusk) lines.push({n:`Virtual dusk × ${Q.duskQty}`, p:Q.duskQty*PRICE.vdusk});
-  if(Q.stage) lines.push({n:`${STAGE_NAME[Q.stage]} × ${Q.stageQty} image${Q.stageQty>1?'s':''}`, p:Q.stageQty*STAGE_UNIT[Q.stage]});
-  if(Q.videdit==='short60') lines.push({n:'Video editing (up to 60 sec)', p:PRICE.videdit.short60});
-  else if(Q.videdit==='1to3') lines.push({n:'Video editing (1–3 min)', p:PRICE.videdit['1to3']});
-  else if(Q.videdit==='4to10') lines.push({n:'Video editing (4–10 min)', p:PRICE.videdit['4to10'], label:'From '+fmt(PRICE.videdit['4to10']), from:true});
-  if(Q.travelFee>0) lines.push({n:`Travel (${Q.travelMiles} mi)`, p:Q.travelFee});
-
-  const total = (pkgLine?pkgLine.p:0) + lines.reduce((a,l)=>a+l.p,0);
-  return {pkgLine, lines, custom, total, hasFrom: lines.some(l=>l.from)};
-}
-
-/* ============================================================ RENDER */
-let shown = 0, raf = null;
-function animateTo(el, target){
-  cancelAnimationFrame(raf);
-  const from = shown, start = performance.now(), dur = 380;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches || Math.abs(target-from)<2){ shown=target; el.textContent=fmt(target); return; }
-  const tick = now => {
-    const t = Math.min(1,(now-start)/dur), e = 1-Math.pow(1-t,3);
-    shown = from + (target-from)*e; el.textContent = fmt(shown);
-    if(t<1) raf = requestAnimationFrame(tick); else shown = target;
+function filePrices(sq){
+  return {
+    fp: sq<=25000 ? P.FLAT.floorplan : null,
+    cad: P.tieredRange(P.CAD[$('#cad-scope').value], P.FILE_TIERS, sq),
+    bim: P.tieredRange(P.BIM[$('#bim-scope').value], P.FILE_TIERS, sq),
+    sketch: P.tieredRange(P.SKETCH, P.SKETCH_TIERS, sq),
+    e57:P.FLAT.e57, matterpak:P.FLAT.matterpak, trueplan:P.FLAT.trueplan, pireport:P.FLAT.pireport
   };
-  raf = requestAnimationFrame(tick);
 }
-const slide = (el,on) => el.classList.toggle('open', !!on);
 
-/* which state keys count toward each accordion's "selected" badge */
-const ACC_KEYS = {
-  photo:['photos'], video:['vvt','fwv'], '3d':['tour','fp'], edit:['dusk','videdit'], mkt:['mkt'],
-  stage:['stage'], rush:['rush','holiday'], tech:['matterpak','e57','cad','bim','trueplan','pireport'],
-};
+function calc(){
+  const sq=Q.sqft, tier=P.scanTier(sq);
+  if(!tier) return null;
+  const lines=[], custom=[], vt=P.videoTier(sq);
+  if(tier.custom){ lines.push({n:'3D scan (over 35,000 sq ft)', lo:0, hi:0, label:'Custom quote'}); custom.push('3D scan'); }
+  else lines.push({n:`Matterport 3D scan, ${sq.toLocaleString()} sq ft`, lo:tier.price, hi:tier.price});
+  if(Q.photos==='pull') lines.push({n:'25–35 edited photos from your scan', lo:0, hi:0, label:'Free'});
+  if(Q.reel){ lines.push({n:'Walkthrough reel', lo:vt.reel[0], hi:vt.reel[1]}); if(Q.fmt==='both') lines.push({n:'Second format', lo:P.REEL_BOTH_FORMATS[0], hi:P.REEL_BOTH_FORMATS[1], sub:true}); }
+  if(Q.full) lines.push({n:'Full walkthrough video', lo:vt.full[0], hi:vt.full[1]});
+  const fp=filePrices(sq);
+  Object.keys(FILE_NAME).forEach(k=>{ if(!Q[k]) return; const r=fp[k]; if(r) lines.push({n:FILE_NAME[k], lo:r[0], hi:r[1], file:true}); else { lines.push({n:FILE_NAME[k], lo:0, hi:0, label:'Custom quote'}); custom.push(FILE_NAME[k]); } });
+  if(Q.dusk){ const p=Q.duskQty*P.FIXED.vdusk; lines.push({n:`Virtual dusk × ${Q.duskQty}`, lo:p, hi:p}); }
+  if(Q.stage){ const [n,u]=STAGE[Q.stage]; lines.push({n:`${n} × ${Q.stageQty}`, lo:u*Q.stageQty, hi:u*Q.stageQty}); }
+  if(Q.videdit){ const [n,r]=VIDEDIT[Q.videdit]; lines.push({n, lo:r[0], hi:r[1]}); }
+  if(Q.mkt){ const [n,p]=MKT[Q.mkt]; lines.push({n, lo:p, hi:p}); }
+  if(Q.rush) lines.push({n:'Rush delivery', lo:P.FIXED.rush, hi:P.FIXED.rush});
+  if(Q.holiday) lines.push({n:'Holiday booking', lo:P.FIXED.holiday, hi:P.FIXED.holiday});
+  if(Q.travelFee) lines.push({n:`Travel (${Q.travelMiles} mi)`, lo:Q.travelFee, hi:Q.travelFee});
+  const lo=Math.round(lines.reduce((s,l)=>s+l.lo,0)*100)/100, hi=Math.round(lines.reduce((s,l)=>s+l.hi,0)*100)/100;
+  const vid=Q.reel||Q.full, v=tier.visit;
+  const visit=[v[0]*60+(vid?vt.min[0]:0), v[1]*60+(vid?vt.min[1]:0)];
+  return {tier, lines, lo, hi, custom, visit, hasFiles:lines.some(l=>l.file)};
+}
+function minText(m){ const h=Math.floor(m/60), r=m%60; return (h?h+' hr'+(h>1?'s':''):'')+(h&&r?' ':'')+(r?r+' min':''); }
 
 function render(){
-  dedupe();
-  const s = Q.size, big = isBig(), sz = s || '200-2000', pk = realPkg();
+  const sq=Q.sqft, tier=P.scanTier(sq);
+  $$('.q.locked').forEach(s=>s.classList.toggle('locked', !tier));
+  const sn=$('#sq-note');
+  if(!tier){ sn.textContent=''; }
+  else if(tier.custom){ sn.className='tnote'; sn.textContent='Over 35,000 sq ft: we quote these individually.'; }
+  else { sn.className='tnote ok'; sn.textContent=`3D scan: ${fmt(tier.price)} · visit ${P.visitText(tier.visit)}`; }
 
-  // unlock sections
-  $('#q-pkg').classList.toggle('locked', !s);
-  ['#q-add','#q-zip'].forEach(id=>$(id).classList.toggle('locked', !(s && Q.pkg)));
+  const vt=P.videoTier(sq||1);
+  $('#reel-price').textContent=fmtR(vt.reel[0],vt.reel[1]);
+  $('#full-price').textContent=fmtR(vt.full[0],vt.full[1]);
+  const fp=filePrices(sq||1);
+  $$('[data-file]').forEach(el=>{ const r=fp[el.dataset.file]; el.textContent = r ? fmtR(r[0],r[1]) : (['fp','sketch'].includes(el.dataset.file)?'Not available':'Custom quote'); });
+  $('#dusk-total').textContent='= '+fmt(Q.duskQty*P.FIXED.vdusk);
+  $('#stage-total').textContent=Q.stage?'= '+fmt(Q.stageQty*STAGE[Q.stage][1]):'';
+  $$('[data-out]').forEach(o=>o.textContent=Q[o.dataset.out]);
+  $('#fmt-slide').classList.toggle('open',Q.reel);
+  $('#dusk-slide').classList.toggle('open',Q.dusk);
+  $('#stage-slide').classList.toggle('open',!!Q.stage);
+  $('#cad-slide').classList.toggle('open',Q.cad);
+  $('#bim-slide').classList.toggle('open',Q.bim);
+  $$('[data-cb]').forEach(cb=>{ cb.checked=!!Q[cb.dataset.cb]; cb.closest('.opt').classList.toggle('selected',cb.checked); });
+  $$('[data-radio]').forEach(g=>{ const k=g.dataset.radio; g.querySelectorAll('.opt').forEach(o=>o.classList.toggle('selected',Q[k]===o.dataset.value)); });
+  $$('[data-pick]').forEach(g=>{ const k=g.dataset.pick; g.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-checked',String(Q[k]===c.dataset.v))); });
+  $$('.acc[data-acc]').forEach(a=>{ const n=ACC_KEYS[a.dataset.acc].filter(k=>!!Q[k]).length; const b=a.querySelector('.badge'); b.hidden=!n; b.textContent=n+' added'; });
 
-  // size chips + package cards
-  $$('.chip').forEach(c=>c.setAttribute('aria-checked', c.dataset.size===s));
-  $$('.pkg').forEach(c=>c.setAttribute('aria-checked', c.dataset.pkg===Q.pkg));
-  $$('[data-price]').forEach(el=>{
-    const p = PKG[el.dataset.price][sz];
-    el.classList.toggle('cq', p==null);
-    el.textContent = p==null ? 'Custom quote' : (s ? fmt(p) : 'from '+fmt(p));
-  });
-  $('#pkg-custom-note').hidden = !(big && pk);
-
-  // section 3 copy
-  const own = Q.pkg==='own';
-  $('#add-title').textContent = own ? 'Build your order' : 'Add-ons & à la carte';
-  $('#add-opt').textContent = own ? 'Choose at least one' : 'Optional';
-  $('#add-hint').textContent = own
-    ? 'Open any category and pick the services you need.'
-    : 'Add individual services. Anything already in your package is marked and can\'t be double-added.';
-
-  // prices that depend on size
-  $$('[data-photo]').forEach(el=>el.textContent = fmt(PHOTO_PRICE[el.dataset.photo][sz]));
-  $('#vvt-price').textContent = fmt(VVT_PRICE[sz]);
-  $('#fwv-price').textContent = big ? 'Custom quote' : fmt(FWV_PRICE[sz]);
-  $('#fwv-desc').textContent = big
-    ? 'For properties over 8,000 sq ft this is quoted individually. Check the box and we\'ll send a custom quote.'
-    : 'Multi-room, professionally edited — transitions, color grading, music. Priced by property size.';
-  $('#tour-price').textContent = PKG.escan[sz]==null ? 'Custom quote' : fmt(PKG.escan[sz]);
-
-  // photo note when the package already has photos
-  const pc = PKG_PHOTOS[pk];
-  $('#photo-pkg-note').hidden = !pc;
-  if(pc) $('#photo-pkg-note').textContent = `You already have ${pc} photos in your ${PKG_NAME[pk]} package — anything selected here is added on top.`;
-  $$('[data-radio="photos"] .on').forEach(o=>o.textContent = (pc?'Add ':'') + o.dataset.base);
-
-  // "included" markers
-  $('[data-inc="tour"]').classList.toggle('inc', inc.tour());
-  $('[data-inc="fp"]').classList.toggle('inc', inc.fp());
-  const mk = $('[data-radio="mkt"]');
-  mk.querySelector('[data-value="kit"]').classList.toggle('inc', inc.kit());
-  mk.querySelector('[data-value="website"]').classList.toggle('inc', inc.web());
-  mk.querySelector('[data-value="bundle"]').classList.toggle('inc', inc.kit()||inc.web());
-  $('#mkt-note').hidden = !(inc.kit()||inc.web());
-
-  // controls reflect state
-  $$('[data-cb]').forEach(cb=>{ cb.checked = !!Q[cb.dataset.cb]; cb.closest('.opt').classList.toggle('selected', cb.checked); });
-  $$('[data-radio]').forEach(g=>{
-    const key = g.dataset.radio;
-    g.querySelectorAll('.opt').forEach(o=>{
-      const on = String(Q[key])===o.dataset.value;
-      o.classList.toggle('selected', on); o.setAttribute('aria-checked', on);
-    });
-  });
-  $('#fmt').value = Q.fmt;
-  slide($('#fmt-slide'), Q.vvt);
-  slide($('#dusk-slide'), Q.dusk);
-  slide($('#stage-slide'), Q.stage);
-  slide($('#videdit-slide'), Q.videdit);
-  if(Q.videdit) $('#videdit-info').textContent = VIDEDIT_MSG[Q.videdit];
-  $$('[data-out]').forEach(o=>o.textContent = Q[o.dataset.out]);
-  $('#dusk-total').textContent = '= '+fmt(Q.duskQty*PRICE.vdusk);
-  $('#stage-total').textContent = '= '+fmt(Q.stageQty*(STAGE_UNIT[Q.stage]||35));
-
-  // accordion badges
-  $$('.acc[data-acc]').forEach(a=>{
-    const keys = ACC_KEYS[a.dataset.acc]; if(!keys) return;
-    const n = keys.filter(k=>!!Q[k]).length, b = a.querySelector('.badge');
-    b.hidden = !n; b.textContent = n+' selected';
-  });
-
-  // result
-  const R = calc(), res = $('#result'), totEl = $('#total'), sub = $('#total-sub');
-  const linesEl = $('#lines'), cust = $('#custom'), fine = $('#fine');
-  const hasAny = R && (R.pkgLine || R.lines.length);
-  res.classList.toggle('pending', !hasAny);
-
-  if(!s){ totEl.className='big small'; totEl.textContent='Pick a size'; sub.textContent='Start with step 1 above.'; shown=0; }
-  else if(!Q.pkg){ totEl.className='big small'; totEl.textContent='Pick a package'; sub.textContent='Or choose “Build my own” in step 2.'; shown=0; }
-  else if(!hasAny){ totEl.className='big small'; totEl.textContent='Add a service'; sub.textContent='Open a category in step 3 to see your price.'; shown=0; }
-  else if(R.total===0 && R.custom.length){
-    totEl.className='big small'; totEl.textContent='Custom quote'; shown=0;
-    sub.textContent='Large homes are priced individually. Book or ask, and you’ll get an exact price first.';
-  } else {
-    totEl.className='big';
-    if(!/^\$/.test(totEl.textContent)) totEl.textContent=fmt(shown);
-    animateTo(totEl, R.total);
-    sub.textContent = R.custom.length ? 'Plus the custom-quoted items below.' : 'Before sales tax. Nothing is charged when you book.';
-  }
-
-  if(hasAny){
-    let h = '';
-    if(R.pkgLine){
-      h += `<li><span>${R.pkgLine.n}</span><span>${R.pkgLine.label||fmt(R.pkgLine.p)}</span></li>`;
-      h += R.pkgLine.inc.map(i=>`<li class="inc"><span>${i}</span><span></span></li>`).join('');
-    }
-    h += R.lines.map(l=>`<li${l.sub?' class="sub"':''}><span>${l.n}</span><span>${l.label||fmt(l.p)}</span></li>`).join('');
-    if(Q.travelFee===0 && $('#tnote').classList.contains('ok')) h += `<li><span>Travel</span><span>Included</span></li>`;
-    linesEl.innerHTML = h;
-    cust.hidden = !R.custom.length;
-    if(R.custom.length) cust.innerHTML = `<strong>Custom quote:</strong> ${R.custom.join(', ')}. For homes over 8,000 sq ft we send an exact price before anything is charged.`;
-    const notes = [];
-    if(R.hasFrom) notes.push('Items marked “from” are starting prices, confirmed before work begins.');
-    const hosting = [];
-    if(inc.tour() || Q.tour) hosting.push('3D tour hosting is free for 90 days, then $20/mo');
-    if(inc.web() || Q.mkt==='website' || Q.mkt==='bundle') hosting.push('website hosting is free for 90 days, then $10/mo');
-    if(hosting.length) notes.push(hosting.join('; ').replace(/^./,c=>c.toUpperCase())+'.');
-    fine.textContent = notes.join(' ');
-  } else { linesEl.innerHTML=''; cust.hidden=true; fine.textContent=''; }
-
-  // sticky bar
-  const barOn = hasAny && R.total>0;
-  $('#bar-v').textContent = barOn ? fmt(R.total)+(R.custom.length?'+':'') : '';
-  barState.has = barOn; updateBar();
-
+  const r=calc(), res=$('#result');
+  if(!r){ res.classList.add('pending'); $('#total').textContent='Enter a size'; $('#total').className='big small'; $('#total-sub').textContent='Start with step 1 above.'; barState.has=false; updateBar(); saveHash(); return; }
+  res.classList.remove('pending');
+  const txt = (r.lo||r.hi) ? fmtR(r.lo,r.hi) : 'Custom quote';
+  $('#total').textContent=txt; $('#total').className='big'+(txt.length>9?' small':'');
+  $('#total-sub').textContent=`Plus sales tax · estimated visit ${r.visit[0]===r.visit[1]?'about '+minText(r.visit[0]):minText(r.visit[0])+' – '+minText(r.visit[1])}`;
+  $('#lines').innerHTML=r.lines.map(l=>`<li class="${l.sub?'sub':''}"><span>${l.n}</span><span>${l.label||fmtR(l.lo,l.hi)}</span></li>`).join('');
+  const c=$('#custom'); c.hidden=!r.custom.length; c.textContent=r.custom.length?`Custom quote: ${r.custom.join(', ')}. We'll send the price before anything is scheduled.`:'';
+  $('#fine').textContent=(r.hasFiles?'Matterport file prices are estimates; Matterport sets the final price from its own measurement. ':'')+'If the property measures into a higher size tier, that tier\'s price applies.';
+  $('#bar-v').textContent=txt; barState.has=true; updateBar();
   saveHash();
 }
 
-/* ============================================================ EVENTS */
-$$('.chip').forEach(c=>c.addEventListener('click',()=>{
-  const first = !Q.size; Q.size = c.dataset.size; render();
-  if(first) setTimeout(()=>$('#q-pkg').scrollIntoView({behavior:'smooth',block:'start'}),120);
+/* inputs */
+$('#sqft').addEventListener('input',e=>{ Q.sqft=Math.max(0,Math.round(+e.target.value||0)); render(); });
+$$('[data-pick]').forEach(g=>g.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{ Q[g.dataset.pick]=c.dataset.v; render(); })));
+$$('[data-cb]').forEach(cb=>cb.addEventListener('change',()=>{ Q[cb.dataset.cb]=cb.checked; if(cb.dataset.cb==='reel'&&!cb.checked) Q.fmt=''; render(); }));
+$$('[data-radio]').forEach(g=>g.querySelectorAll('.opt').forEach(o=>{
+  const go=()=>{ const k=g.dataset.radio; Q[k] = (g.dataset.toggle && Q[k]===o.dataset.value) ? '' : o.dataset.value; render(); };
+  o.addEventListener('click',go); o.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } });
 }));
-$$('.pkg').forEach(c=>c.addEventListener('click',()=>{
-  const first = !Q.pkg; Q.pkg = c.dataset.pkg; render();
-  if(first) setTimeout(()=>$('#q-add').scrollIntoView({behavior:'smooth',block:'start'}),120);
-}));
-$$('.acc-h').forEach(h=>h.addEventListener('click',()=>{
-  const a = h.closest('.acc'); a.classList.toggle('open'); h.setAttribute('aria-expanded', a.classList.contains('open'));
-}));
-$$('[data-cb]').forEach(cb=>cb.addEventListener('change',()=>{ Q[cb.dataset.cb]=cb.checked; render(); }));
-$$('[data-radio]').forEach(g=>{
-  const key = g.dataset.radio;
-  const pick = o => { if(o.classList.contains('inc')) return; Q[key] = Q[key]===o.dataset.value ? '' : o.dataset.value; render(); };
-  g.querySelectorAll('.opt').forEach(o=>{
-    o.addEventListener('click',()=>pick(o));
-    o.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(o); } });
-  });
-});
+$$('[data-qty]').forEach(b=>b.addEventListener('click',()=>{ const k=b.dataset.qty; Q[k]=Math.max(1,Math.min(75,Q[k]+(+b.dataset.d))); render(); }));
 $('#fmt').addEventListener('change',e=>{ Q.fmt=e.target.value; render(); });
-$$('[data-qty]').forEach(b=>b.addEventListener('click',()=>{
-  const k=b.dataset.qty; Q[k]=Math.max(1,Math.min(75,Q[k]+(+b.dataset.d))); render();
-}));
+['#cad-scope','#bim-scope'].forEach(s=>$(s).addEventListener('change',render));
+$$('.acc-h').forEach(h=>h.addEventListener('click',()=>{ const a=h.parentElement; a.classList.toggle('open'); h.setAttribute('aria-expanded',a.classList.contains('open')); }));
 
-/* ZIP → travel check (ZIP centre → driving route from Philly base) */
-let zipTimer=null, zipSeq=0;
+/* travel by ZIP */
+let zipSeq=0, zipTimer=null;
 $('#zip').addEventListener('input',e=>{
-  const v = e.target.value.replace(/\D/g,'').slice(0,5); e.target.value=v; Q.zip=v;
+  const z=e.target.value.replace(/\D/g,'').slice(0,5); e.target.value=z; Q.zip=z;
   clearTimeout(zipTimer);
-  const note=$('#tnote');
-  if(v.length<5){ zipSeq++; Q.travelFee=0; Q.travelMiles=0; note.className='tnote'; note.textContent=''; render(); return; }
-  note.className='tnote'; note.textContent='Checking…';
-  zipTimer=setTimeout(()=>checkZip(v),350);
+  if(z.length===5) zipTimer=setTimeout(()=>checkZip(z),350);
+  else { Q.travelFee=0; Q.travelMiles=0; $('#tnote').textContent=''; render(); }
 });
 async function checkZip(zip){
   const seq=++zipSeq, note=$('#tnote');
   try{
-    const g = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&postalcode=${zip}`,{headers:{'Accept-Language':'en'}}).then(r=>r.json());
+    const g=await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&postalcode=${zip}`).then(r=>r.json());
     if(seq!==zipSeq) return;
-    if(!g || !g.length){ note.className='tnote'; note.textContent='We couldn’t find that ZIP. Your travel fee, if any, is confirmed when you book.'; Q.travelFee=0; Q.travelMiles=0; render(); return; }
-    const lat=+g[0].lat, lon=+g[0].lon;
-    const d = await fetch(`https://router.project-osrm.org/route/v1/driving/${ORIGIN_LON},${ORIGIN_LAT};${lon},${lat}?overview=false`).then(r=>r.json());
+    if(!g||!g.length){ note.className='tnote'; note.textContent='We couldn\'t find that ZIP. Any travel fee is confirmed when you book.'; Q.travelFee=0; Q.travelMiles=0; render(); return; }
+    const d=await fetch(`https://router.project-osrm.org/route/v1/driving/${T.originLon},${T.originLat};${+g[0].lon},${+g[0].lat}?overview=false`).then(r=>r.json());
     if(seq!==zipSeq) return;
-    if(!d.routes || !d.routes.length) throw new Error('no route');
+    if(!d.routes||!d.routes.length) throw new Error('no route');
     const route=d.routes[0], miles=Math.ceil(route.distance/1609.34);
-    if(route.duration>TRAVEL_MAX_SEC){
-      Q.travelFee=0; Q.travelMiles=0; note.className='tnote out';
-      note.textContent='That area is outside our service range right now.';
-    } else if(miles>TRAVEL_FREE_MILES){
-      Q.travelMiles=miles; Q.travelFee=travelFeeFor(miles); note.className='tnote fee';
-      note.textContent=`About ${miles} miles away, so a ${fmt(Q.travelFee)} travel fee is added.`;
-    } else {
-      Q.travelFee=0; Q.travelMiles=0; note.className='tnote ok';
-      note.textContent='✓ Travel is included for this area.';
-    }
+    if(route.duration>T.maxDriveSec){ Q.travelFee=0; Q.travelMiles=0; note.className='tnote out'; note.textContent='That area is outside our service range right now.'; }
+    else if(miles>T.freeMiles){ Q.travelMiles=miles; Q.travelFee=Math.ceil((miles*T.perMile)/5)*5; note.className='tnote fee'; note.textContent=`About ${miles} miles away, so a ${fmt(Q.travelFee)} travel fee is added.`; }
+    else { Q.travelFee=0; Q.travelMiles=0; note.className='tnote ok'; note.textContent='✓ Travel is included for this area.'; }
   }catch(err){
     if(seq!==zipSeq) return;
-    Q.travelFee=0; Q.travelMiles=0; note.className='tnote';
-    note.textContent='Couldn’t check travel right now. Any travel fee is confirmed when you book.';
+    Q.travelFee=0; Q.travelMiles=0; note.className='tnote'; note.textContent='Couldn\'t check travel right now. Any travel fee is confirmed when you book.';
   }
   render();
 }
 
-/* sticky bar: show once there's a price, hide while the result is on screen */
-const barState = {has:false, resultVisible:false};
-function updateBar(){
-  const show = barState.has && !barState.resultVisible;
-  $('#bar').classList.toggle('show', show);
-  $('#bar').setAttribute('aria-hidden', String(!show));
-}
-new IntersectionObserver(es=>{ barState.resultVisible = es[0].isIntersecting; updateBar(); },{threshold:.15}).observe($('#result'));
+/* sticky bar */
+const barState={has:false, resultVisible:false};
+function updateBar(){ const show=barState.has&&!barState.resultVisible; $('#bar').classList.toggle('show',show); $('#bar').setAttribute('aria-hidden',String(!show)); }
+new IntersectionObserver(es=>{ barState.resultVisible=es[0].isIntersecting; updateBar(); },{threshold:.15}).observe($('#result'));
 
-/* Shareable link + booking hand-off: the quote lives in the URL hash.
-   The booking page reads these same keys — keep them in sync. */
-const STR_KEYS = ['size','pkg','photos','fmt','videdit','mkt','stage','zip'];
+/* link + booking hand-off (booking page reads the same keys) */
 function saveHash(){
-  const p = new URLSearchParams();
-  STR_KEYS.forEach(k=>{ if(Q[k]) p.set(k, Q[k]); });
-  BOOL_KEYS.forEach(k=>{ if(Q[k]) p.set(k,'1'); });
-  if(Q.dusk && Q.duskQty>1) p.set('duskQty', Q.duskQty);
-  if(Q.stage && Q.stageQty>1) p.set('stageQty', Q.stageQty);
-  const h = p.toString();
-  history.replaceState(null,'', h ? '#'+h : location.pathname+location.search);
-  $('#book').href = BOOKING_URL + (h ? '#'+h : '');
+  const p=new URLSearchParams();
+  if(Q.sqft) p.set('sqft',Q.sqft);
+  if(Q.type) p.set('type',Q.type);
+  if(Q.cap==='full') p.set('cap','full');
+  if(Q.photos!=='pull') p.set('photos',Q.photos);
+  const video=Q.reel&&Q.full?'both':Q.reel?'reel':Q.full?'full':'';
+  if(video) p.set('video',video);
+  if(Q.reel&&Q.fmt) p.set('fmt',Q.fmt);
+  const files=Object.keys(FILE_NAME).filter(k=>Q[k]).map(k=>k==='cad'?'cad:'+$('#cad-scope').value:k==='bim'?'bim:'+$('#bim-scope').value:k);
+  if(files.length) p.set('files',files.join(','));
+  if(Q.dusk) p.set('dusk',Q.duskQty);
+  if(Q.stage){ p.set('stage',Q.stage); p.set('stageQty',Q.stageQty); }
+  ['videdit','mkt'].forEach(k=>{ if(Q[k]) p.set(k,Q[k]); });
+  ['rush','holiday'].forEach(k=>{ if(Q[k]) p.set(k,'1'); });
+  if(Q.zip.length===5) p.set('zip',Q.zip);
+  const h=p.toString();
+  history.replaceState(null,'',h?'#'+h:location.pathname+location.search);
+  $('#book').href=BOOKING_URL+(h?'#'+h:'');
 }
 function loadHash(){
   if(!location.hash) return;
-  const p = new URLSearchParams(location.hash.slice(1));
-  const oneOf = (k,list) => list.includes(p.get(k)) ? p.get(k) : '';
-  if(PKG.ess.hasOwnProperty(p.get('size'))) Q.size=p.get('size');
-  Q.pkg = oneOf('pkg',['ess','escan','sig','del','own']) || null;
-  Q.photos = oneOf('photos',['15','25','35','50','65']);
-  Q.fmt = oneOf('fmt',['vertical','horizontal','both']);
-  Q.videdit = oneOf('videdit',['short60','1to3','4to10']);
-  Q.mkt = oneOf('mkt',['kit','website','bundle']);
-  Q.stage = oneOf('stage',['stage','clutter','both']);
-  BOOL_KEYS.forEach(k=>{ Q[k]=p.get(k)==='1'; });
-  ['duskQty','stageQty'].forEach(k=>{ const n=parseInt(p.get(k),10); if(n>0) Q[k]=Math.min(75,n); });
+  const p=new URLSearchParams(location.hash.slice(1));
+  const n=parseInt(p.get('sqft'),10); if(n>0){ Q.sqft=n; $('#sqft').value=n; }
+  if(['res','com'].includes(p.get('type'))) Q.type=p.get('type');
+  if(p.get('cap')==='full') Q.cap='full';
+  if(['self','none'].includes(p.get('photos'))) Q.photos=p.get('photos')==='none'?'self':p.get('photos');
+  const v=p.get('video')||''; Q.reel=/reel|both/.test(v); Q.full=/full|both/.test(v);
+  if(['vertical','horizontal','both'].includes(p.get('fmt'))) Q.fmt=p.get('fmt');
+  (p.get('files')||'').split(',').forEach(f=>{ const [k,s]=f.split(':'); if(FILE_NAME[k]){ Q[k]=true; if(s&&$('#'+k+'-scope')) $('#'+k+'-scope').value=s; } });
+  if(p.get('dusk')){ Q.dusk=true; Q.duskQty=Math.min(75,+p.get('dusk')||1); }
+  if(STAGE[p.get('stage')]){ Q.stage=p.get('stage'); Q.stageQty=Math.min(75,+p.get('stageQty')||1); }
+  if(VIDEDIT[p.get('videdit')]) Q.videdit=p.get('videdit');
+  if(MKT[p.get('mkt')]) Q.mkt=p.get('mkt');
+  ['rush','holiday'].forEach(k=>Q[k]=p.get(k)==='1');
   const z=(p.get('zip')||'').replace(/\D/g,'').slice(0,5);
   if(z.length===5){ Q.zip=z; $('#zip').value=z; checkZip(z); }
-  // open the categories that have something picked
-  $$('.acc[data-acc]').forEach(a=>{ const keys=ACC_KEYS[a.dataset.acc]; if(keys && keys.some(k=>!!Q[k])) a.classList.add('open'); });
+  $$('.acc[data-acc]').forEach(a=>{ if(ACC_KEYS[a.dataset.acc].some(k=>!!Q[k])) a.classList.add('open'); });
 }
 $('#share').addEventListener('click',async()=>{
   try{ await navigator.clipboard.writeText(location.href); toast('Link copied'); }
@@ -889,5 +625,6 @@ function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show')
 loadHash();
 render();
 </script>
+
 </body>
 </html>
