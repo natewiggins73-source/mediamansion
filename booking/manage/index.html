@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manage Your Booking | Media Mansion</title>
+<meta name="description" content="Reschedule or cancel your Media Mansion 3D scan appointment, up to 24 hours before your visit.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#060a0c">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600&display=swap">
+<style>
+:root{
+  --black:#060a0c;--ink:#1c1a17;--paper:#f7f5f1;--white:#fff;
+  --gold:#c9a15c;--gold-dk:#a5813f;--gold-tint:#faf4e9;
+  --taupe:#8c847a;--line:#e4e0d7;--red:#b23b3b;--red-bg:#fbf1f1;--green:#3f7d5c;--green-bg:#eef6f1;
+  --display:'Bebas Neue',Impact,sans-serif;--sans:'Montserrat',system-ui,-apple-system,sans-serif;--r:4px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit}
+header{background:var(--black)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px}
+header img{height:48px;width:auto;display:block}
+header .help{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#c9c2b8;text-decoration:none;text-align:right}
+header .help b{display:block;color:#fff;font-weight:500;letter-spacing:.1em}
+.wrap{width:100%;max-width:760px;margin:0 auto;padding:0 22px}
+main{flex:1;padding:48px 0 64px}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dk);font-weight:600}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(38px,6vw,56px);line-height:1;letter-spacing:.01em;margin:10px 0 18px}
+h2{font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:.03em;line-height:1;margin-bottom:12px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:24px;margin-top:20px;box-shadow:0 1px 3px rgba(20,18,12,.05)}
+.row{display:flex;gap:14px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0;padding-top:0}
+.row .k{flex:0 0 110px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe);padding-top:2px}
+.row .v{font-weight:500}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:14px 22px;border-radius:var(--r);border:1.5px solid var(--black);background:var(--black);color:#fff;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:var(--black)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink);background:transparent;color:var(--ink)}
+.btn.danger{background:transparent;color:var(--red);border-color:#e7c4c4}
+.btn.danger:hover{background:var(--red);border-color:var(--red);color:#fff}
+.btn[disabled]{opacity:.55;cursor:default}
+.muted{color:var(--taupe);font-size:14px}
+.note{font-size:14px;color:var(--taupe);margin-top:16px}
+.banner{padding:14px 16px;border-radius:var(--r);font-size:14.5px;margin-top:18px}
+.banner.err{background:var(--red-bg);color:var(--red)}
+.banner.ok{background:var(--green-bg);color:var(--green)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.day{flex:0 0 auto;width:74px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--white);padding:9px 4px;text-align:center;cursor:pointer;font-family:var(--sans);transition:.2s}
+.day .dw{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--taupe)}
+.day .dn{font-family:var(--display);font-size:26px;line-height:1.05;color:var(--black)}
+.day .dm{font-size:11px;color:var(--taupe)}
+.day .dc{font-size:10.5px;color:var(--green);font-weight:600;margin-top:2px}
+.day:hover{border-color:var(--gold)}
+.day.sel{border-color:var(--gold);background:var(--gold-tint);box-shadow:inset 0 0 0 1px var(--gold)}
+.day.none{opacity:.38;cursor:not-allowed}
+.day.none .dc{color:var(--taupe)}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:14px}
+.time{border:1.5px solid var(--line);border-radius:var(--r);background:var(--white);padding:11px 6px;font:600 15px var(--sans);color:var(--ink);cursor:pointer;transition:.2s}
+.time:hover{border-color:var(--gold)}
+.time.sel{background:var(--black);border-color:var(--black);color:#fff}
+.loading{display:flex;align-items:center;gap:12px;color:var(--taupe);padding:30px 0}
+.spin{width:22px;height:22px;border:2px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer{border-top:1px solid var(--line);padding:22px 0 26px;font-size:13px;color:var(--taupe)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--gold-dk)}
+@media (max-width:560px){
+  main{padding:32px 0 48px}
+  header img{height:40px}
+  .card{padding:20px 18px}
+  .row{flex-direction:column;gap:2px}
+  .row .k{flex:none}
+  .actions .btn{flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="/" aria-label="Media Mansion home"><img src="/img/logo-media-mansion-header.webp" width="320" height="155" alt="Media Mansion"></a>
+    <a class="help" href="tel:+12153157904">Questions?<b>(215) 315-7904</b></a>
+  </div>
+</header>
+<main>
+  <div class="wrap" id="app" aria-live="polite">
+    <div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Finding your appointment&hellip;</div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr"></span> Media Mansion &middot; Philadelphia</span>
+    <span><a href="tel:+12153157904">(215) 315-7904</a> &middot; <a href="mailto:hello@mediamansion.com">hello@mediamansion.com</a></span>
+  </div>
+</footer>
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbzovG-j1Q4GpshxiTSUIm-kakq9uO8trPSusJaMfAVnkGDoowonJFkU39m6fUaSevUS/exec';
+const app = document.getElementById('app');
+document.getElementById('yr').textContent = new Date().getFullYear();
+const q = new URLSearchParams(location.search);
+const B = q.get('b') || '', K = q.get('k') || '';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CONTACT = 'call <a href="tel:+12153157904">(215)&nbsp;315-7904</a> or email <a href="mailto:hello@mediamansion.com">hello@mediamansion.com</a>';
+let info = null, slots = null, pick = null, busy = false;
+
+const get = params => fetch(`${API}?${new URLSearchParams(params)}`, { referrerPolicy: 'no-referrer' }).then(r => r.json());
+const post = body => fetch(API, { method: 'POST', body: JSON.stringify(body), referrerPolicy: 'no-referrer' }).then(r => r.json());
+
+function message(title, html){
+  app.innerHTML = `<div class="eyebrow">Your booking</div><h1>${esc(title)}</h1><p>${html}</p>
+    <div class="actions"><a class="btn" href="/booking/">Book a scan</a><a class="btn ghost" href="/">Back to home</a></div>`;
+}
+function summary(){
+  return `<div class="card">
+    <div class="row"><span class="k">When</span><span class="v">${esc(info.when)}</span></div>
+    <div class="row"><span class="k">Where</span><span class="v">${esc(info.address)}</span></div>
+    <div class="row"><span class="k">Visit</span><span class="v">About ${esc(info.length)}</span></div>
+  </div>`;
+}
+function showMain(banner){
+  app.innerHTML = `
+    <div class="eyebrow">Your booking</div>
+    <h1>Hi ${esc(info.name)}, here&rsquo;s your scan</h1>
+    ${summary()}
+    ${banner || ''}
+    ${info.canChange
+      ? `<div class="actions"><button class="btn" id="re">Reschedule</button><button class="btn danger" id="cx">Cancel appointment</button></div>
+         <p class="note">You can change or cancel online until ${info.cutoffHours} hours before your visit.</p>`
+      : `<p class="note" style="margin-top:22px">Your visit is less than ${info.cutoffHours} hours away, so it can&rsquo;t be changed online. To reschedule or cancel, please ${CONTACT}.</p>`}`;
+  if (!info.canChange) return;
+  document.getElementById('re').onclick = showReschedule;
+  document.getElementById('cx').onclick = showCancel;
+}
+
+function showCancel(){
+  app.innerHTML = `
+    <div class="eyebrow">Cancel appointment</div>
+    <h1>Cancel this scan?</h1>
+    ${summary()}
+    <p class="note">Nothing has been charged. You can book a new time whenever you&rsquo;re ready.</p>
+    <div class="actions"><button class="btn danger" id="yes">Yes, cancel it</button><button class="btn ghost" id="no">Keep my appointment</button></div>
+    <div id="msg"></div>`;
+  document.getElementById('no').onclick = () => showMain();
+  document.getElementById('yes').onclick = e => {
+    if (busy) return; busy = true;
+    e.currentTarget.disabled = true; e.currentTarget.textContent = 'Cancelling…';
+    post({ action: 'cancel', b: B, k: K }).then(d => {
+      busy = false;
+      if (d && d.ok) return message('Your scan is cancelled', `We&rsquo;ve cancelled your visit on ${esc(d.when)} and emailed you a confirmation. We hope to see you again soon.`);
+      if (d && d.reason === 'too late') { info.canChange = false; return showMain(); }
+      if (d && d.reason === 'not found') return notFound();
+      throw new Error(d && d.reason);
+    }).catch(() => { busy = false; failed('cancel'); });
+  };
+}
+
+function showReschedule(){
+  pick = null;
+  app.innerHTML = `
+    <div class="eyebrow">Reschedule</div>
+    <h1>Pick a new time</h1>
+    <p class="muted">Currently: ${esc(info.when)}</p>
+    <div class="card">
+      <h2>Choose a day</h2>
+      <div id="picker"><div class="loading"><span class="spin" aria-hidden="true"></span>Checking open times&hellip;</div></div>
+    </div>
+    <div class="actions"><button class="btn" id="save" disabled>Move my appointment</button><button class="btn ghost" id="back">Keep current time</button></div>
+    <div id="msg"></div>`;
+  document.getElementById('back').onclick = () => showMain();
+  document.getElementById('save').onclick = save;
+  const load = slots ? Promise.resolve(slots) : get({ action: 'slots', days: 42, b: B, k: K }).then(d => { if (!d || !d.ok) throw new Error(d && d.reason); return (slots = d.days); });
+  load.then(drawDays).catch(() => { document.getElementById('picker').innerHTML = `<p class="muted">We couldn&rsquo;t load open times just now. Please refresh, or ${CONTACT}.</p>`; });
+}
+function label(h){ return `${h % 12 || 12}:00 ${h < 12 ? 'AM' : 'PM'}`; }
+function drawDays(days){
+  const el = document.getElementById('picker');
+  if (!el) return;
+  const open = days.filter(d => d.slots.length);
+  if (!open.length) { el.innerHTML = `<p class="muted">No open times in the next few weeks. Please ${CONTACT} and we&rsquo;ll find one.</p>`; return; }
+  el.innerHTML = `<div class="days" id="days">${days.map(d => {
+      const dt = new Date(d.date + 'T12:00:00');
+      const n = d.slots.length;
+      return `<button type="button" class="day${n ? '' : ' none'}" data-date="${d.date}" ${n ? '' : 'disabled'}>
+        <div class="dw">${dt.toLocaleDateString('en-US', { weekday: 'short' })}</div><div class="dn">${dt.getDate()}</div>
+        <div class="dm">${dt.toLocaleDateString('en-US', { month: 'short' })}</div><div class="dc">${n ? n + ' open' : 'Full'}</div></button>`;
+    }).join('')}</div><div class="times" id="times"></div><p class="muted" id="hint" style="margin-top:12px">Pick a day, then a start time.</p>`;
+  el.querySelectorAll('.day:not(.none)').forEach(b => b.onclick = () => {
+    el.querySelectorAll('.day').forEach(x => x.classList.remove('sel')); b.classList.add('sel');
+    const d = days.find(x => x.date === b.dataset.date);
+    pick = null; document.getElementById('save').disabled = true;
+    document.getElementById('times').innerHTML = d.slots.map(h => `<button type="button" class="time" data-h="${h}">${label(h)}</button>`).join('');
+    document.querySelectorAll('.time').forEach(t => t.onclick = () => {
+      document.querySelectorAll('.time').forEach(x => x.classList.remove('sel')); t.classList.add('sel');
+      pick = { date: d.date, hour: +t.dataset.h };
+      document.getElementById('save').disabled = false;
+      document.getElementById('hint').textContent = `New time: ${new Date(d.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })} at ${label(pick.hour)}`;
+    });
+  });
+}
+function save(e){
+  if (!pick || busy) return; busy = true;
+  const btn = e.currentTarget; btn.disabled = true; btn.textContent = 'Moving…';
+  post({ action: 'reschedule', b: B, k: K, date: pick.date, hour: pick.hour }).then(d => {
+    busy = false;
+    if (d && d.ok) { info = d; slots = null; return showMain(`<div class="banner ok">Done! Your scan is moved to <strong>${esc(d.when)}</strong>. We&rsquo;ve emailed you the new details.</div>`); }
+    if (d && d.reason === 'taken') { slots = null; showReschedule(); return setTimeout(() => { const m = document.getElementById('msg'); if (m) m.innerHTML = '<div class="banner err">Sorry, that time was just taken. Please pick another.</div>'; }, 50); }
+    if (d && d.reason === 'too late') { info.canChange = false; return showMain(); }
+    if (d && d.reason === 'not found') return notFound();
+    throw new Error(d && d.reason);
+  }).catch(() => { busy = false; btn.disabled = false; btn.textContent = 'Move my appointment'; failed('reschedule'); });
+}
+function failed(what){
+  const m = document.getElementById('msg');
+  if (m) m.innerHTML = `<div class="banner err">We couldn&rsquo;t ${what} just now. Please try again in a minute, or ${CONTACT}.</div>`;
+}
+function notFound(){
+  message('Appointment not found', `This appointment may already be cancelled, or the link is incomplete. Please use the link in your latest email from us, or ${CONTACT}.`);
+}
+
+if (!B || !K) notFound();
+else get({ action: 'booking', b: B, k: K })
+  .then(d => { if (d && d.ok) { info = d; showMain(); } else if (d && d.reason === 'not found') notFound(); else throw new Error(d && d.reason); })
+  .catch(() => message('Something went wrong', `We couldn&rsquo;t load your booking just now. Please refresh in a minute, or ${CONTACT}.`));
+</script>
+</body>
+</html>
