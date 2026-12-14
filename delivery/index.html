@@ -13,16 +13,16 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap">
 <style>
 :root{
   --black:#060a0c;--panel:#141413;--panel-2:#1c1b19;--line:rgba(255,255,255,.1);
   --taupe:#9c9489;--taupe-lt:#c9c2b8;--cream:#eceae5;--gold:#c9a15c;--gold-dk:#a5813f;
   --display:'Bebas Neue',Impact,sans-serif;
-  --sans:'Inter',system-ui,-apple-system,sans-serif;--r:10px;
+  --serif:'Playfair Display',Georgia,serif;--sans:'Montserrat',system-ui,sans-serif;--r:10px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--sans);font-weight:400;color:var(--cream);background:var(--black);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+body{font-family:var(--sans);font-weight:300;color:var(--cream);background:var(--black);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
 a{color:inherit}
 .wrap{width:100%;max-width:860px;margin:0 auto;padding:0 24px}
 header{border-bottom:1px solid var(--line)}
@@ -34,13 +34,13 @@ main{flex:1;padding:56px 0 72px}
 .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px}
 .eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
 h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,7vw,72px);line-height:.95;letter-spacing:.01em;text-transform:uppercase;color:#fff;margin:14px 0 10px;overflow-wrap:anywhere}
-.for{font-family:var(--sans);font-weight:300;font-size:clamp(17px,1.9vw,20px);color:var(--taupe-lt)}
+.for{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.6vw,26px);color:var(--taupe-lt)}
 .meta{margin-top:8px;font-size:14px;color:var(--taupe)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px 26px 24px;margin-top:28px}
 .card h2{font-family:var(--display);font-weight:400;font-size:28px;letter-spacing:.04em;color:#fff;line-height:1;margin-bottom:16px}
 .tours{display:flex;flex-direction:column;gap:12px}
 .tour{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2)}
-.tour .tl{font-family:var(--sans);font-weight:600;font-size:17px;color:#fff;line-height:1.2}
+.tour .tl{font-family:var(--serif);font-size:20px;color:#fff;line-height:1.2}
 .tour .tu{display:block;font-family:var(--sans);font-size:12.5px;color:var(--taupe);overflow-wrap:anywhere;margin-top:2px}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:11px 16px;border-radius:4px;border:1px solid var(--gold);background:var(--gold);color:#0b0c0d;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
@@ -55,7 +55,7 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,7vw,72px);lin
 .fn b{display:block;font-weight:500;color:#fff;overflow-wrap:anywhere;line-height:1.35}
 .fn span{font-size:12.5px;color:var(--taupe)}
 .empty{color:var(--taupe-lt);font-size:15px}
-.note{font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.6;color:var(--cream);white-space:pre-line}
+.note{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.5;color:var(--cream);white-space:pre-line}
 .host{border-left:3px solid var(--gold)}
 .host p{font-size:15px;color:var(--taupe-lt)}
 .host p strong{color:#fff;font-weight:600}
