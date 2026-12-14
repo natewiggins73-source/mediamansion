@@ -462,10 +462,10 @@
   }
 
   /* ---------- header ---------- */
-  header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent;transform:translate3d(0,0,0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+  header{position:fixed;inset:0 0 auto 0;z-index:50;isolation:isolate;transition:background-color .25s,border-color .25s;border-bottom:1px solid transparent}
   header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(6,10,12,.62),rgba(6,10,12,0));transition:opacity .3s}
   /* solid background, no backdrop-filter: the live blur re-samples the moving marquee/videos/iframe beneath and flickers while scrolling */
-  header.scrolled{background:rgba(6,10,12,.97);border-color:var(--line)}
+  header.scrolled{background:var(--black);border-color:var(--line)}
   header.scrolled::before{opacity:0}
   .nav{display:flex;align-items:center;justify-content:space-between;height:104px}
   .logo{display:flex;align-items:center;color:#fff}
@@ -479,9 +479,9 @@
   .burger{display:none;background:none;border:0;color:#fff;font-size:26px;cursor:pointer;line-height:1;position:relative;z-index:60;width:40px;height:40px;align-items:center;justify-content:center}
   .burger.is-open{color:var(--gold)}
   .book-m{display:none}
-  .nav-overlay{position:fixed;inset:0;z-index:40;background:rgba(6,10,12,.74);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s}
+  .nav-overlay{position:fixed;inset:0;z-index:40;background:rgba(6,10,12,.82);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s .3s}
   body.menu-open{overflow:hidden}
-  body.menu-open .nav-overlay{opacity:1;pointer-events:auto}
+  body.menu-open .nav-overlay{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s}
   @media (max-width:1100px){
     header .links{display:none}
     .burger{display:flex}
@@ -519,6 +519,7 @@
   .svc-quote a{color:var(--gold);font-weight:600;border-bottom:1px solid rgba(201,161,92,.45);padding-bottom:2px;margin-left:6px;transition:color .2s,border-color .2s}
   .svc-quote a:hover{color:#fff;border-color:#fff}
   @media (max-width:700px){.hero .hero-title{font-size:clamp(38px,11vw,72px)}.hero .wrap{padding-bottom:11vh}}
+  @media (max-width:600px){.hero h1.eyebrow{font-size:9.5px;letter-spacing:.15em;line-height:1.6;gap:9px;margin-bottom:18px;max-width:300px}.hero .eyebrow .dot{width:7px;height:7px}}
 
   /* ---------- who we serve ---------- */
   .who{padding:75px 0 74px}
@@ -533,14 +534,14 @@
   .who-tile:hover .ph img{transform:scale(1.05)}
   .who-tile .who-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
   .who-tile h3{font-size:21px;line-height:1.05}
-  .who-tile p{font-size:11.7px;line-height:1.6;color:var(--taupe-lt);margin:0}
+  .who-tile p{font-size:13.5px;line-height:1.6;color:var(--taupe-lt);margin:0}
   @media (max-width:900px){.who-grid{grid-template-columns:repeat(2,1fr);gap:16px}}
   @media (max-width:560px){
     .who{padding:44px 0 30px}
     .who-grid{grid-template-columns:repeat(2,1fr);gap:11px}
     .who-tile .who-body{padding:13px 14px 15px;gap:6px}
     .who-tile h3{font-size:14px}
-    .who-tile p{font-size:10px;line-height:1.5}
+    .who-tile p{font-size:11.5px;line-height:1.5}
   }
 
   /* ---------- matterport loop ---------- */
@@ -713,7 +714,7 @@
   .contact .cta a:not(.btn){font-weight:600;font-size:13px;letter-spacing:.12em;color:#efece6;border-bottom:1px solid rgba(255,255,255,.28);padding-bottom:2px;transition:color .2s,border-color .2s}
   .contact .cta a:not(.btn):hover{color:#fff;border-color:var(--gold)}
   .founder{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:36px 34px}
-  .founder-photo{width:100px;height:100px;border-radius:50%;object-fit:cover;object-position:50% 28%;margin-bottom:20px;border:1px solid var(--line)}
+  .founder-photo{width:100px;height:100px;border-radius:50%;object-fit:cover;object-position:50% 50%;margin-bottom:20px;border:1px solid var(--line)}
   .founder-name{font-family:var(--display);font-size:27px;letter-spacing:.03em;text-transform:uppercase;line-height:1;color:#fff}
   .founder-title{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-top:7px}
   .founder-bio{font-size:14.5px;line-height:1.75;color:var(--taupe-lt);margin-top:20px}
@@ -933,7 +934,7 @@
 <!-- ---------- TRUSTED BY ---------- -->
 <div class="trusted">
   <div class="label">Trusted by</div>
-  <div class="track" id="trusted-track"><span class="logo"><img src="/img/logo-322-on-north-broad.webp" alt="322 On North Broad Apartments logo" width="320" height="107" loading="lazy" decoding="async"></span><span class="logo"><img src="/img/logo-sunrise-senior-living.webp" alt="Sunrise Senior Living logo" width="320" height="179" loading="lazy" decoding="async"></span><span class="logo"><img src="/img/logo-the-smith-valley-forge.webp" alt="The Smith Valley Forge logo" width="320" height="107" loading="lazy" decoding="async"></span><span class="logo"><img src="/img/logo-myeyedr.webp" alt="MyEyeDr. logo" width="320" height="148" loading="lazy" decoding="async"></span><span class="logo"><img src="/img/logo-broadridge-apartments.webp" alt="Broadridge Apartments logo" width="320" height="107" loading="lazy" decoding="async"></span><span class="logo"><img src="/img/logo-us-department-of-veterans-affairs.webp" alt="U.S. Department of Veterans Affairs logo" width="320" height="107" loading="lazy" decoding="async"></span><span class="logo"><img src="/img/logo-park-square-apartments.webp" alt="Park Square Apartments logo" width="320" height="107" loading="lazy" decoding="async"></span><span class="logo"><img src="/img/logo-wonder.webp" alt="Wonder logo" width="320" height="120" loading="lazy" decoding="async"></span></div>
+  <div class="track" id="trusted-track"><span class="logo"><img src="/img/logo-322-on-north-broad.webp" alt="322 On North Broad Apartments logo" width="320" height="107" loading="lazy" decoding="async"></span><span class="logo"><img src="/img/logo-sunrise-senior-living.webp" alt="Sunrise Senior Living logo" width="320" height="179" loading="lazy" decoding="async"></span><span class="logo"><img src="/img/logo-the-smith-valley-forge.webp" alt="The Smith Valley Forge logo" width="320" height="107" loading="lazy" decoding="async"></span><span class="logo"><img src="/img/logo-myeyedr.webp" alt="MyEyeDr. logo" width="320" height="148" loading="lazy" decoding="async"></span><span class="logo"><img src="/img/logo-broadridge-apartments.webp" alt="Broadridge Apartments logo" width="320" height="107" loading="lazy" decoding="async"></span><span class="logo"><img src="/img/logo-us-department-of-veterans-affairs.webp" alt="U.S. Department of Veterans Affairs logo" width="320" height="107" loading="lazy" decoding="async"></span><span class="logo"><img src="/img/logo-park-square-apartments.webp" alt="Park Square Apartments logo" width="320" height="107" loading="lazy" decoding="async"></span><span class="logo"><img src="/img/logo-wonder.webp" alt="Wonder logo" width="320" height="120" loading="lazy" decoding="async"></span><span class="logo"><img src="/img/logo-whole-foods-market.webp" alt="Whole Foods Market logo" width="320" height="227" loading="lazy" decoding="async"></span><span class="logo"><img src="/img/logo-navy-federal-credit-union.webp" alt="Navy Federal Credit Union logo" width="320" height="194" loading="lazy" decoding="async"></span></div>
 </div>
 
 <!-- ---------- PORTFOLIO ---------- -->
@@ -1099,7 +1100,7 @@
       <h2>Services</h2>
       <p class="sec-sub">Matterport 3D tours, real estate photography &amp; video in Philadelphia</p>
     </div>
-    <p class="svc-quote">See your exact price in 30 seconds <a href="https://mediamansion.com/quote/">Instant quote &rarr;</a> &nbsp;&middot;&nbsp; New to 3D tours? <a href="/matterport-3d-tours-philadelphia/">What&rsquo;s included &rarr;</a> &nbsp;&middot;&nbsp; <a href="/real-estate-photography-philadelphia/">Photography details &rarr;</a></p>
+    <p class="svc-quote">See your exact price in 30 seconds <a href="https://mediamansion.com/quote/">Instant quote &rarr;</a></p>
     <div class="svc">
       <a class="svc-tile" href="https://mediamansion.com/booking/">
         <h3>Property Photography</h3>
@@ -1161,7 +1162,7 @@
     <div class="team-note">
       <div>
         <h3>Free prep guides</h3>
-        <p>One-page guides, with printable PDFs, on what a scan is for and how to get ready: <a href="/guides/real-estate-listings/">listings</a>, <a href="/guides/apartments-property-managers/">rentals</a>, <a href="/guides/new-construction-home-builders/">builders</a>, <a href="/guides/renovation-remodel-planning/">renovations</a>, <a href="/guides/insurance-restoration/">insurance</a>, <a href="/guides/businesses-storefronts/">businesses</a> and more. Need technical files? See <a href="/guides/which-files-do-i-need/">which Matterport files you need</a>.</p>
+        <p>One-page guides, with printable PDFs, on what a scan is for and how to get ready: listings, rentals, builders, renovations, insurance, businesses and more.</p>
       </div>
       <a class="btn" href="/guides/">See the guides</a>
     </div>
@@ -1235,7 +1236,6 @@
       <div class="cta">
         <a class="btn solid" href="https://mediamansion.com/booking/">Book an appointment</a>
         <a href="https://mediamansion.com/quote/">Get an instant quote</a>
-        <a href="mailto:hello@mediamansion.com">or email anytime</a>
         <a href="tel:+12153157904">or call (215) 315-7904</a>
       </div>
     </div>
@@ -1341,7 +1341,9 @@ const TRUSTED_LOGOS = [
   ["/img/logo-broadridge-apartments.webp","Broadridge Apartments",320,107],
   ["/img/logo-us-department-of-veterans-affairs.webp","U.S. Department of Veterans Affairs",320,107],
   ["/img/logo-park-square-apartments.webp","Park Square Apartments",320,107],
-  ["/img/logo-wonder.webp","Wonder",320,120]
+  ["/img/logo-wonder.webp","Wonder",320,120],
+  ["/img/logo-whole-foods-market.webp","Whole Foods Market",320,227],
+  ["/img/logo-navy-federal-credit-union.webp","Navy Federal Credit Union",320,194]
 ];
 const trackEl = document.getElementById('trusted-track');
 if (trackEl) {

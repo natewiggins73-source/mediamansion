@@ -932,6 +932,17 @@ h1,h2,h3,.display{font-family:var(--display);font-weight:400;text-transform:uppe
     </div>
   </div>
 
+  <div class="block">
+    <div class="bh"><h3>Where did you hear about us?</h3></div>
+    <div class="fg"><label class="fl" for="heard">Pick the one that fits best <span class="rq">*</span></label>
+      <select class="fs" id="heard" style="max-width:340px"><option value="">Select one</option><option>Google search</option><option>Google Maps</option><option>Instagram</option><option>Facebook</option><option>LinkedIn</option><option>A friend or colleague</option><option>My agent or broker</option><option>I've worked with you before</option><option>Other</option></select>
+      <div class="fe" id="heard-err">Please let us know how you found us.</div>
+    </div>
+    <div class="slide" id="heard-slide">
+      <div style="padding-top:4px"><div class="fg"><label class="fl" for="heard-other">Tell us where <span class="opt-tag">(optional)</span></label><input class="fi" type="text" id="heard-other" maxlength="120"></div></div>
+    </div>
+  </div>
+
   <div class="step-nav">
     <button class="btn ghost" type="button" data-back="4">&larr; Back</button>
     <button class="btn solid" type="button" data-next="4">Continue &rarr;</button>
@@ -1528,6 +1539,8 @@ function showManual(why){
 ['phone','site-phone'].forEach(id=>$(id).addEventListener('input',()=>fmtPhone($(id))));
 radioGroup('site-group',v=>{ S.site=v; slide($('site-slide'), v==='other'); });
 radioGroup('there-group',v=>{ S.there=v; fieldErr(null,'there-err',false); slide($('access-slide'), v==='no'); });
+function heardText(){ const h=$('heard').value, o=$('heard-other').value.trim(); return h==='Other'&&o ? 'Other: '+o : (h||'Not given'); }
+$('heard').addEventListener('change',function(){ slide($('heard-slide'),this.value==='Other'); fieldErr('heard','heard-err',false); });
 $('access').addEventListener('change',function(){
   const needsCode = this.value==='Lockbox' || this.value==='Door / keypad code';
   slide($('code-slide'),needsCode); fieldErr('access','access-err',false);
@@ -1594,6 +1607,7 @@ function validateStep(n){
       e.push(v($('bill-name').value.trim(),$('bill-name'),'bill-name-err','Please enter the billing name.'));
       e.push(v(isEmail($('bill-email').value),$('bill-email'),'bill-email-err','Please enter a valid billing email.'));
     }
+    e.push(v($('heard').value,$('heard'),'heard-err','Please let us know how you found us.'));
     if(S.recipient==='other'){
       e.push(v($('rec-name').value.trim(),$('rec-name'),'rec-name-err',"Please enter the recipient's name."));
       e.push(v(isEmail($('rec-email').value),$('rec-email'),'rec-email-err','Please enter a valid recipient email.'));
@@ -1690,6 +1704,7 @@ Phone: ${phone}
 Company: ${$('company').value.trim()||'N/A'}
 Billing: ${billing}
 Deliver files to: ${recipient}
+Heard about us: ${heardText()}
 
 ON SITE
 Site contact: ${S.site==='me'?`${name} (client), ${phone}`:siteText()}
@@ -1711,7 +1726,8 @@ function calDescription(){
     `Access: ${accessText()}`,
     `Services: ${o.lines.map(l=>l.n).join('; ')}`,
     `Estimated total: ${fmtR(o.lo,o.hi)}`,
-    `Notes: ${$('notes').value.trim()||'None'}`
+    `Notes: ${$('notes').value.trim()||'None'}`,
+    `Heard about us: ${heardText()}`
   ].join('\n');
 }
 function bookCalendar(){

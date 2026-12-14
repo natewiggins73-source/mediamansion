@@ -81,6 +81,52 @@ footer{border-top:1px solid var(--line);padding:26px 0 30px;font-size:13px;color
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:var(--taupe-lt);text-decoration:none}
 footer a:hover{color:var(--gold)}
+/* password gate */
+.gate{max-width:420px;margin:0 auto;text-align:center;padding:40px 0 20px}
+.gate .lock{width:56px;height:56px;margin:0 auto 26px;border:1px solid rgba(201,161,92,.5);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold)}
+.gate .eyebrow{justify-content:center}
+.gate .eyebrow::after{content:"";width:28px;height:1px;background:var(--gold)}
+.gate h1{font-size:clamp(40px,6vw,56px);margin:14px 0 10px}
+.gate p{color:var(--taupe-lt);font-size:15px}
+.gate form{margin-top:28px;display:flex;flex-direction:column;gap:12px}
+.field{position:relative}
+.field input{width:100%;font:400 16px var(--sans);letter-spacing:.04em;color:#fff;background:var(--panel);border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:15px 64px 15px 16px;outline:none;transition:border-color .2s,box-shadow .2s}
+.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,161,92,.15)}
+.field button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--taupe-lt);font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:10px;cursor:pointer}
+.field button:hover{color:var(--gold)}
+.gate .btn{width:100%;padding:15px 16px;font-size:13px}
+.gate .btn[disabled]{opacity:.75;cursor:default}
+.gate .err{min-height:1.6em;font-size:13.5px;color:#e3a08a}
+.gate .err a{color:inherit}
+.gate .help-line{margin-top:6px;font-size:13px;color:var(--taupe)}
+.gate .help-line a{color:var(--taupe-lt)}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+/* reveal */
+.reveal{position:fixed;inset:0;z-index:50;pointer-events:none}
+.reveal .door{position:absolute;left:0;right:0;height:50.5%;background:var(--black)}
+.reveal .door.t{top:0}.reveal .door.b{bottom:0}
+.reveal .seam{position:absolute;left:50%;top:50%;width:min(460px,70vw);height:1px;margin-left:calc(min(460px,70vw) / -2);background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);box-shadow:0 0 18px 2px rgba(201,161,92,.55)}
+.reveal img{position:absolute;left:50%;top:50%;width:120px;height:auto;transform:translate(-50%,-112%);opacity:0}
+.reveal.go .seam{animation:seam .7s cubic-bezier(.65,0,.35,1) forwards,fadeout .4s 1.25s forwards}
+.reveal.go img{animation:logo .6s .1s ease forwards,fadeout .35s 1s forwards}
+.reveal.go .door.t{animation:openT 1s 1.15s cubic-bezier(.77,0,.18,1) forwards}
+.reveal.go .door.b{animation:openB 1s 1.15s cubic-bezier(.77,0,.18,1) forwards}
+@keyframes seam{to{transform:scaleX(1)}}
+@keyframes logo{to{opacity:1}}
+@keyframes fadeout{to{opacity:0}}
+@keyframes openT{to{transform:translateY(-101%)}}
+@keyframes openB{to{transform:translateY(101%)}}
+.rise{opacity:0;transform:translateY(18px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+/* expiry + expired */
+.expiry{margin-top:34px;text-align:center;font-size:12.5px;line-height:1.7;color:var(--taupe);max-width:58ch;margin-left:auto;margin-right:auto}
+.expiry b{font-weight:500;color:var(--taupe-lt)}
+.expiry a{color:var(--taupe-lt);text-underline-offset:2px}
+.expiry a:hover{color:var(--gold)}
+.status .btns{justify-content:center;margin-top:26px}
+.status a.btn{color:#0b0c0d}.status a.btn.ghost{color:var(--cream)}.status a.btn:hover{color:var(--gold)}
+.status small{display:block;margin-top:18px;font-size:13px;color:var(--taupe)}
 @media (max-width:600px){
   main{padding:36px 0 56px}
   header img{height:42px}
@@ -91,7 +137,7 @@ footer a:hover{color:var(--gold)}
   .file .fn{flex:1 1 calc(100% - 66px)}
   .file .btn{margin-left:66px}
 }
-@media (prefers-reduced-motion:reduce){.spinner::after{animation-duration:3s}.spinner i,.dots::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.spinner::after{animation-duration:3s}.spinner i,.dots::after,.shake{animation:none}.rise{animation-duration:.01s;animation-delay:0s!important}}
 </style>
 </head>
 <body>
@@ -104,11 +150,6 @@ footer a:hover{color:var(--gold)}
 
 <main>
   <div class="wrap" id="app" aria-live="polite">
-    <div class="loading" role="status">
-      <div class="spinner" aria-hidden="true"><i></i></div>
-      <h1>Preparing your delivery</h1>
-      <p id="load-msg"><span class="dots">Finding your files</span></p>
-    </div>
   </div>
 </main>
 
@@ -136,14 +177,14 @@ function toast(msg){
   const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
   clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1800);
 }
-function showStatus(title, html){
-  app.innerHTML = `<div class="status"><h1>${esc(title)}</h1><p>${html}</p></div>`;
+function showStatus(title, html, extra){
+  app.innerHTML = `<div class="status"><h1>${esc(title)}</h1><p>${html}</p>${extra || ''}</div>`;
 }
 function extOf(name){
   const m = String(name).match(/\.([A-Za-z0-9]{1,5})$/); return m ? m[1].toUpperCase() : 'FILE';
 }
 
-function render(d){
+function render(d, delay = 0){
   document.title = `${d.address} | Media Mansion`;
   const tours = d.tours.map((u, i) => `
     <div class="tour">
@@ -170,13 +211,20 @@ function render(d){
       ? `Hosting ended ${esc(d.liveUntil)}. To bring ${d.tours.length > 1 ? 'these tours' : 'this tour'} back online, ${mail} about a ${esc(d.price)} plan.`
       : `Hosted through ${esc(d.liveUntil)}. To keep ${d.tours.length > 1 ? 'them' : 'it'} live longer, ${mail} about a ${esc(d.price)} plan.`;
   }
+  let expiry = '';
+  if (d.expires) {
+    const left = d.daysLeft <= 0 ? 'today is its last day' : d.daysLeft === 1 ? '1 day left' : `${d.daysLeft} days left`;
+    expiry = `<p class="expiry">For your privacy, this link stays active until <b>${esc(d.expires)}</b> (${left}). Please download your files before then, or <a href="mailto:hello@mediamansion.com?subject=${encodeURIComponent('Extend my delivery link ' + code)}">contact us</a> to extend it.</p>`;
+  }
   app.innerHTML = `
     <div class="eyebrow">Your delivery</div>
     <h1>${esc(d.address)}</h1>
     ${d.scanDate ? `<div class="meta">Scanned ${esc(d.scanDate)}</div>` : ''}
     ${d.note ? `<div class="card"><p class="note">${esc(d.note)}</p></div>` : ''}
     ${d.tours.length ? `<section class="card"><h2>${d.tours.length > 1 ? '3D Tours' : '3D Tour'}</h2><div class="tours">${tours}</div>${host ? `<p class="host-note">${host}</p>` : ''}</section>` : ''}
-    <section class="card"><h2>Files</h2>${files}</section>`;
+    <section class="card"><h2>Files</h2>${files}</section>
+    ${expiry}`;
+  [...app.children].forEach((el, i) => { el.classList.add('rise'); el.style.animationDelay = `${delay + i * 0.12}s`; });
   app.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
     const u = b.getAttribute('data-copy');
     (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject())
@@ -185,36 +233,133 @@ function render(d){
   }));
 }
 
-const LOAD_STEPS = ['Finding your files', 'Gathering your 3D tours', 'Getting your downloads ready', 'Almost there'];
-let loadTimer = null;
-function startLoadingMessages(){
-  const el = document.getElementById('load-msg'); let i = 0;
-  if (!el) return;
-  loadTimer = setInterval(() => {
-    if (!document.getElementById('load-msg')) return clearInterval(loadTimer);
-    i = Math.min(i + 1, LOAD_STEPS.length - 1);
-    el.style.opacity = 0;
-    setTimeout(() => { el.innerHTML = `<span class="dots">${LOAD_STEPS[i]}</span>`; el.style.opacity = 1; }, 300);
-    if (i === LOAD_STEPS.length - 1) clearInterval(loadTimer);
-  }, 2200);
+const code = getCode();
+const MAIL = 'hello@mediamansion.com';
+const mailLink = (subject, text) => `<a href="mailto:${MAIL}?subject=${encodeURIComponent(subject)}">${text || MAIL}</a>`;
+const LOCK_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="1.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor"/></svg>';
+let gone = false;            // link not found / expired: stop everything
+
+function notFound(){
+  gone = true;
+  showStatus('Link not found', `This link isn&rsquo;t active. Please check the link you were sent, or email ${mailLink('Delivery link')}.`);
 }
-function load(){
-  startLoadingMessages();
-  const code = getCode();
-  if (!code) return showStatus('Link not found', 'Please check the link you were sent, or email <a href="mailto:hello@mediamansion.com">hello@mediamansion.com</a>.');
-  const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 20000);
-  fetch(`${API}?action=delivery&code=${encodeURIComponent(code)}`, { signal: ctl.signal, referrerPolicy: 'no-referrer' })
-    .then(r => r.json())
+function expired(d){
+  gone = true;
+  document.title = 'Files expired | Media Mansion';
+  showStatus('These files have expired',
+    `For your privacy, delivery links only stay active for a limited time${d && d.expired ? `, and this one closed on ${esc(d.expired)}` : ''}. If you think this is a mistake, or you need a little more time, we&rsquo;re happy to help.`,
+    `<div class="btns"><a class="btn" href="mailto:${MAIL}?subject=${encodeURIComponent('Delivery link ' + code)}">Email us</a><a class="btn ghost" href="tel:+12153157904">(215) 315-7904</a></div>`);
+}
+function failed(){
+  showStatus('Something went wrong', `We couldn&rsquo;t open your delivery just now. Please refresh in a minute, or email ${mailLink('Delivery link ' + code)}.`);
+}
+
+function showGate(){
+  app.innerHTML = `
+    <div class="gate">
+      <div class="lock">${LOCK_SVG}</div>
+      <div class="eyebrow">Private delivery</div>
+      <h1>Your files are ready</h1>
+      <p>Enter the password we sent you to open your delivery.</p>
+      <form id="gate" novalidate>
+        <div class="field">
+          <input id="pw" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" placeholder="Password" aria-label="Password" required autofocus>
+          <button type="button" id="peek" aria-label="Show password">Show</button>
+        </div>
+        <button class="btn" type="submit" id="go">Open delivery</button>
+        <div class="err" id="err" role="alert"></div>
+      </form>
+      <p class="help-line">Can&rsquo;t find it? ${mailLink('Password for delivery ' + code, 'Email us')} or call <a href="tel:+12153157904">(215)&nbsp;315-7904</a>.</p>
+    </div>`;
+  const pw = document.getElementById('pw');
+  document.getElementById('peek').onclick = e => {
+    const show = pw.type === 'password'; pw.type = show ? 'text' : 'password';
+    e.currentTarget.textContent = show ? 'Hide' : 'Show'; pw.focus();
+  };
+  document.getElementById('gate').onsubmit = e => { e.preventDefault(); unlock(pw.value); };
+  setTimeout(() => pw.focus(), 50);
+}
+
+function gateError(html){
+  const form = document.getElementById('gate');
+  if (!form) { showGate(); return gateError(html); }
+  const go = document.getElementById('go');
+  go.disabled = false; go.textContent = 'Open delivery';
+  document.getElementById('err').innerHTML = html;
+  form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake');
+  const pw = document.getElementById('pw'); pw.select(); pw.focus();
+}
+
+function showPreparing(){
+  app.innerHTML = `
+    <div class="loading" role="status">
+      <div class="spinner" aria-hidden="true"><i></i></div>
+      <h1>Getting your files ready</h1>
+      <p><span class="dots">One moment</span></p>
+    </div>`;
+}
+
+function revealThen(d){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return render(d);
+  const r = document.createElement('div');
+  r.className = 'reveal';
+  r.innerHTML = '<div class="door t"></div><div class="door b"></div><div class="seam"></div><img src="/img/logo-media-mansion-header.webp" alt="">';
+  document.body.appendChild(r);
+  requestAnimationFrame(() => r.classList.add('go'));
+  setTimeout(() => { render(d, 0.55); window.scrollTo(0, 0); }, 1150);
+  setTimeout(() => r.remove(), 2300);
+}
+
+const post = body => {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 25000);
+  return fetch(API, { method: 'POST', body: JSON.stringify(body), signal: ctl.signal, referrerPolicy: 'no-referrer' })
+    .then(r => r.json()).finally(() => clearTimeout(t));
+};
+
+let busy = false;
+function unlock(value){
+  if (busy || gone) return;
+  if (!value.trim()) return gateError('Please enter your password.');
+  busy = true;
+  const go = document.getElementById('go');
+  go.disabled = true; go.innerHTML = '<span class="dots">Unlocking</span>';
+  document.getElementById('err').textContent = '';
+  const started = Date.now();
+  let preparingSince = 0;
+  const slow = setTimeout(() => { preparingSince = Date.now(); showPreparing(); }, 900);
+  post({ action: 'unlock', code, pw: value })
     .then(d => {
-      clearTimeout(to);
-      if (d && d.ok) return render(d);
-      if (d && d.reason === 'not found') return showStatus('Link not found', 'This link isn&rsquo;t active. Please check the link you were sent, or email <a href="mailto:hello@mediamansion.com">hello@mediamansion.com</a>.');
+      clearTimeout(slow);
+      if (d && d.ok) {
+        // If the "getting ready" screen came up, keep it for at least 2 seconds.
+        const wait = preparingSince ? Math.max(0, 2000 - (Date.now() - preparingSince)) : 0;
+        return setTimeout(() => revealThen(d), wait);
+      }
+      if (d && d.reason === 'expired') return expired(d);
+      if (d && d.reason === 'not found') return notFound();
+      if (d && d.reason === 'password') return gateError('That password doesn&rsquo;t match. Please check the email we sent you.');
+      if (d && d.reason === 'too many') return gateError(`Too many tries. Please wait 15 minutes, or email ${mailLink('Password for delivery ' + code, 'us')}.`);
       throw new Error(d && d.reason || 'bad response');
     })
     .catch(err => {
-      clearTimeout(to); console.error('Delivery:', err);
-      showStatus('Something went wrong', 'We couldn&rsquo;t load your delivery just now. Please refresh in a minute, or email <a href="mailto:hello@mediamansion.com">hello@mediamansion.com</a>.');
-    });
+      clearTimeout(slow); console.error('Delivery:', err);
+      gateError(`We couldn&rsquo;t open your delivery just now. Please try again in a minute, or email ${mailLink('Delivery link ' + code, 'us')}.`);
+    })
+    .finally(() => { busy = false; });
+}
+
+function load(){
+  if (!code) return notFound();
+  showGate();
+  // Check the link and get the files ready on the server while they type.
+  fetch(`${API}?action=delivery&code=${encodeURIComponent(code)}`, { referrerPolicy: 'no-referrer' })
+    .then(r => r.json())
+    .then(d => {
+      if (d && d.reason === 'expired') return expired(d);
+      if (d && d.reason === 'not found') return notFound();
+    })
+    .catch(err => console.warn('Delivery check:', err));
 }
 load();
 </script>

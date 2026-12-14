@@ -23,7 +23,7 @@ h3{font-family:var(--display);font-weight:400;line-height:1;letter-spacing:.03em
 .btn.ghost:hover{background:#fff;color:var(--black);border-color:#fff}
 
 /* ---------- header ---------- */
-.site-hdr{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(6,10,12,.97);border-bottom:1px solid var(--line)}
+.site-hdr{position:fixed;inset:0 0 auto 0;z-index:50;background:#060a0c;border-bottom:1px solid var(--line)}
 .site-hdr .nav{display:flex;align-items:center;justify-content:space-between;height:88px;gap:20px}
 .site-hdr .logo img{height:56px;width:auto}
 .site-hdr .links{display:flex;gap:30px}
