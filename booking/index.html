@@ -28,8 +28,8 @@
 <meta name="twitter:image:alt" content="Media Mansion: Matterport 3D tours and real estate photography in Philadelphia">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;1,400;1,500&family=Montserrat:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;1,400;1,500&family=Montserrat:wght@400;500;600;700&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap"></noscript>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="/js/pricing.js"></script>
@@ -90,9 +90,9 @@
   --taupe:#8c847a;--taupe-lt:#b8b0a4;
   --line:#e4e0d7;--line-soft:#efece4;
   --red:#b23b3b;--red-bg:#fbf1f1;--green:#3f7d5c;--green-bg:#eef6f1;
-  --serif:'Playfair Display',Georgia,serif;
+  --serif:'DM Serif Display',Georgia,serif;
   --display:'Bebas Neue',Impact,sans-serif;
-  --sans:'Montserrat',system-ui,-apple-system,sans-serif;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
   --r:4px;--t:.2s ease;
   --shadow:0 1px 3px rgba(20,18,12,.06),0 8px 24px rgba(20,18,12,.05);
 }
@@ -341,7 +341,7 @@ h1,h2,h3,.display{font-family:var(--display);font-weight:400;text-transform:uppe
 .s-div{border:none;border-top:1px solid rgba(255,255,255,.12);margin:14px 0}
 .s-line{display:flex;justify-content:space-between;font-size:14.5px;padding:3px 0;color:var(--cream)}
 .s-line.tax{color:var(--taupe-lt);font-style:italic;font-size:13px}
-.s-line.total{font-family:var(--display);font-size:24px;letter-spacing:.04em;color:#fff;margin-top:6px}
+.s-line.total{font-family:var(--serif);font-size:23px;letter-spacing:0;color:#fff;margin-top:6px;line-height:1.2}
 .s-line.total span:last-child{color:var(--gold)}
 .s-usd{font-size:11px;color:var(--taupe);text-align:right;margin-top:4px;letter-spacing:.1em;text-transform:uppercase}
 .s-quote{margin-top:12px;font-size:13px;color:var(--gold);border:1px solid var(--gold-dk);border-radius:var(--r);padding:10px 12px;line-height:1.5}
@@ -352,7 +352,7 @@ h1,h2,h3,.display{font-family:var(--display);font-weight:400;text-transform:uppe
 /* ---------- MOBILE ORDER BAR ---------- */
 .mob-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--panel);color:#fff;padding:12px 18px;align-items:center;justify-content:space-between;border-top:2px solid var(--gold)}
 .mob-bar .mb-l{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe-lt)}
-.mob-bar .mb-v{font-family:var(--display);font-size:24px;letter-spacing:.04em}
+.mob-bar .mb-v{font-family:var(--serif);font-size:19px;letter-spacing:0;line-height:1.15}
 .mob-bar button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:10px 15px;border-radius:var(--r);cursor:pointer}
 .mob-sheet{display:none;position:fixed;inset:0;z-index:70;background:rgba(6,10,12,.6)}
 .mob-sheet.open{display:block}
@@ -440,10 +440,10 @@ h1,h2,h3,.display{font-family:var(--display);font-weight:400;text-transform:uppe
 .live-est{margin-top:14px;display:none;border:1px solid var(--gold-line);background:var(--gold-tint);border-radius:var(--r);padding:14px 16px}
 .live-est.show{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .live-est .micro{display:block;color:var(--gold-dk);margin-bottom:3px}
-.live-est .lv{font-family:var(--display);font-size:26px;letter-spacing:.03em;color:var(--black);line-height:1}
+.live-est .lv{font-family:var(--serif);font-size:24px;letter-spacing:0;color:var(--black);line-height:1.1}
 .live-est.custom{display:block;border-color:var(--line);background:var(--cream);color:var(--ink);font-size:14.5px}
 .scan-card{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}
-.scan-card .sc-price{font-family:var(--display);font-size:34px;color:var(--gold-dk);line-height:1;text-align:right}
+.scan-card .sc-price{font-family:var(--serif);font-size:30px;color:var(--gold-dk);line-height:1.05;text-align:right}
 .scan-card .sc-price small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--taupe);margin-top:4px;font-weight:600}
 .inc-list{list-style:none;display:grid;gap:5px;margin-top:10px}
 .inc-list li{font-size:14px;padding-left:18px;position:relative;line-height:1.45}
@@ -1718,7 +1718,8 @@ function bookCalendar(){
   if(!CAL_API || !S.slot || S.slot.manual) return Promise.resolve({status:'manual', reason:'start time requested, not picked from live calendar'});
   const vm=visitMinutes();
   const payload={action:'book', date:S.slot.date, hour:S.slot.hour, dur:vm.hi, drive:driveMinutes(),
-    address:fullAddress(), description:calDescription(), website:$('hp')?$('hp').value:''};
+    address:fullAddress(), description:calDescription(),
+    name:$('fullname').value.trim(), email:$('email').value.trim(), website:$('hp')?$('hp').value:''};
   const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),20000);
   return fetch(CAL_API,{method:'POST', body:JSON.stringify(payload), signal:ctl.signal})
     .then(r=>r.json()).then(d=>{ clearTimeout(to);
