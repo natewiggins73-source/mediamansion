@@ -34,8 +34,7 @@ main{flex:1;padding:56px 0 72px}
 .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px}
 .eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
 h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,7vw,72px);line-height:.95;letter-spacing:.01em;text-transform:uppercase;color:#fff;margin:14px 0 10px;overflow-wrap:anywhere}
-.for{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.6vw,26px);color:var(--taupe-lt)}
-.meta{margin-top:8px;font-size:14px;color:var(--taupe)}
+.meta{margin-top:4px;font-size:14px;color:var(--taupe)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px 26px 24px;margin-top:28px}
 .card h2{font-family:var(--display);font-weight:400;font-size:28px;letter-spacing:.04em;color:#fff;line-height:1;margin-bottom:16px}
 .tours{display:flex;flex-direction:column;gap:12px}
@@ -56,9 +55,9 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,7vw,72px);lin
 .fn span{font-size:12.5px;color:var(--taupe)}
 .empty{color:var(--taupe-lt);font-size:15px}
 .note{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.5;color:var(--cream);white-space:pre-line}
-.host{border-left:3px solid var(--gold)}
-.host p{font-size:15px;color:var(--taupe-lt)}
-.host p strong{color:#fff;font-weight:600}
+.host-note{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.6;color:var(--taupe)}
+.host-note a{color:var(--taupe-lt);text-decoration:underline;text-underline-offset:2px}
+.host-note a:hover{color:var(--gold)}
 .status{text-align:center;padding:40px 0}
 .status h1{font-size:clamp(36px,6vw,56px)}
 .status p{color:var(--taupe-lt);max-width:46ch;margin:10px auto 0}
@@ -148,7 +147,7 @@ function render(d){
   document.title = `${d.address} | Media Mansion`;
   const tours = d.tours.map((u, i) => `
     <div class="tour">
-      <div><span class="tl">${d.tours.length > 1 ? '3D Tour ' + (i + 1) : '3D Tour'}</span><span class="tu">${esc(u.replace(/^https?:\/\//, ''))}</span></div>
+      <div><span class="tl">Matterport Model ${String(i + 1).padStart(2, '0')}</span><span class="tu">${esc(u.replace(/^https?:\/\//, ''))}</span></div>
       <div class="btns">
         <a class="btn" href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer">Open tour</a>
         <button class="btn ghost" type="button" data-copy="${esc(u)}">Copy link</button>
@@ -163,22 +162,21 @@ function render(d){
         </li>`).join('')}</ul>`
     : `<p class="empty">Your files are being prepared. They&rsquo;ll appear here as soon as they&rsquo;re ready.</p>`;
   let host = '';
+  const mail = '<a href="mailto:hello@mediamansion.com">contact us</a>';
   if (d.tours.length && d.subscribed) {
-    host = `<p>${d.tours.length > 1 ? 'Your 3D tours are' : 'Your 3D tour is'} on a monthly hosting plan and ${d.tours.length > 1 ? 'stay' : 'stays'} live. Questions about it? <a href="mailto:hello@mediamansion.com" style="color:var(--gold)">Email us</a>.</p>`;
+    host = 'Hosted on a monthly plan.';
   } else if (d.tours.length && d.liveUntil) {
     host = d.ended
-      ? `<p>Hosting for your ${d.tours.length > 1 ? '3D tours' : '3D tour'} ended on <strong>${esc(d.liveUntil)}</strong>. To bring ${d.tours.length > 1 ? 'them' : 'it'} back online, <a href="mailto:hello@mediamansion.com" style="color:var(--gold)">contact us</a> and we&rsquo;ll set up a ${esc(d.price)} subscription.</p>`
-      : `<p>${d.tours.length > 1 ? 'Your 3D tours are' : 'Your 3D tour is'} live until <strong>${esc(d.liveUntil)}</strong>. We&rsquo;ll email you ${esc(d.reminderDays)} days before. To keep ${d.tours.length > 1 ? 'them' : 'it'} live after that, just reply and we&rsquo;ll set up a ${esc(d.price)} subscription.</p>`;
+      ? `Hosting ended ${esc(d.liveUntil)}. To bring ${d.tours.length > 1 ? 'these tours' : 'this tour'} back online, ${mail} about a ${esc(d.price)} plan.`
+      : `Hosted through ${esc(d.liveUntil)}. To keep ${d.tours.length > 1 ? 'them' : 'it'} live longer, ${mail} about a ${esc(d.price)} plan.`;
   }
   app.innerHTML = `
     <div class="eyebrow">Your delivery</div>
     <h1>${esc(d.address)}</h1>
-    ${d.client ? `<div class="for">Prepared for ${esc(d.client)}</div>` : ''}
     ${d.scanDate ? `<div class="meta">Scanned ${esc(d.scanDate)}</div>` : ''}
     ${d.note ? `<div class="card"><p class="note">${esc(d.note)}</p></div>` : ''}
-    ${d.tours.length ? `<section class="card"><h2>${d.tours.length > 1 ? '3D Tours' : '3D Tour'}</h2><div class="tours">${tours}</div></section>` : ''}
-    <section class="card"><h2>Files</h2>${files}</section>
-    ${host ? `<section class="card host"><h2>Hosting</h2>${host}</section>` : ''}`;
+    ${d.tours.length ? `<section class="card"><h2>${d.tours.length > 1 ? '3D Tours' : '3D Tour'}</h2><div class="tours">${tours}</div>${host ? `<p class="host-note">${host}</p>` : ''}</section>` : ''}
+    <section class="card"><h2>Files</h2>${files}</section>`;
   app.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
     const u = b.getAttribute('data-copy');
     (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject())
