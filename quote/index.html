@@ -403,7 +403,7 @@ footer{max-width:760px;margin:0 auto;padding:0 20px 120px;font-size:12px;color:v
   <!-- 4 — TRAVEL -->
   <section class="q locked" id="q-zip">
     <div class="qh"><span class="n">04</span><h2>Property ZIP</h2><span class="opt-tag">Optional</span></div>
-    <p class="hint">Travel is free within 50 miles of our East Falls, Philadelphia base; beyond that it's $1.25 per one-way mile.</p>
+    <p class="hint">Travel is free within 50 driving miles of our Manayunk, Philadelphia base; beyond that it's $1.25 per one-way mile.</p>
     <label class="zip"><span class="zl">ZIP</span><input id="zip" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="e.g. 19103" aria-label="Property ZIP code"></label>
     <div class="tnote" id="tnote" aria-live="polite"></div>
   </section>
@@ -442,7 +442,7 @@ const P = window.MM_PRICING;
 const T = P.TRAVEL;
 
 const Q = {sqft:0, type:'', cap:'std', photos:'pull', fmt:'', duskQty:1, stage:'', stageQty:1, videdit:'', mkt:'',
-           zip:'', travelFee:0, travelMiles:0};
+           zip:'', travelFee:0, travelMiles:0, travelExt:0};
 const BOOL_KEYS=['reel','full','fp','cad','bim','e57','matterpak','trueplan','sketch','pireport','dusk','rush','holiday'];
 BOOL_KEYS.forEach(k=>Q[k]=false);
 
@@ -484,6 +484,7 @@ function calc(){
   if(Q.rush) lines.push({n:'Rush delivery', lo:P.FIXED.rush, hi:P.FIXED.rush});
   if(Q.holiday) lines.push({n:'Holiday booking', lo:P.FIXED.holiday, hi:P.FIXED.holiday});
   if(Q.travelFee) lines.push({n:`Travel (${Q.travelMiles} mi)`, lo:Q.travelFee, hi:Q.travelFee});
+  if(Q.travelExt) lines.push({n:'Extended travel area', lo:Q.travelExt, hi:Q.travelExt});
   const lo=Math.round(lines.reduce((s,l)=>s+l.lo,0)*100)/100, hi=Math.round(lines.reduce((s,l)=>s+l.hi,0)*100)/100;
   const vid=Q.reel||Q.full, v=tier.visit;
   const visit=[v[0]*60+(vid?vt.min[0]:0), v[1]*60+(vid?vt.min[1]:0)];
@@ -549,24 +550,27 @@ $('#zip').addEventListener('input',e=>{
   const z=e.target.value.replace(/\D/g,'').slice(0,5); e.target.value=z; Q.zip=z;
   clearTimeout(zipTimer);
   if(z.length===5) zipTimer=setTimeout(()=>checkZip(z),350);
-  else { Q.travelFee=0; Q.travelMiles=0; $('#tnote').textContent=''; render(); }
+  else { Q.travelFee=0; Q.travelMiles=0; Q.travelExt=0; $('#tnote').textContent=''; render(); }
 });
 async function checkZip(zip){
   const seq=++zipSeq, note=$('#tnote');
   try{
     const g=await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&postalcode=${zip}`).then(r=>r.json());
     if(seq!==zipSeq) return;
-    if(!g||!g.length){ note.className='tnote'; note.textContent='We couldn\'t find that ZIP. Any travel fee is confirmed when you book.'; Q.travelFee=0; Q.travelMiles=0; render(); return; }
+    if(!g||!g.length){ note.className='tnote'; note.textContent='We couldn\'t find that ZIP. Any travel fee is confirmed when you book.'; Q.travelFee=0; Q.travelMiles=0; Q.travelExt=0; render(); return; }
+    const zone=P.travelZone(+g[0].lat,+g[0].lon,zip);
+    if(zone==='out'){ Q.travelFee=0; Q.travelMiles=0; Q.travelExt=0; note.className='tnote out'; note.textContent='That ZIP is outside our service area.'; render(); return; }
     const d=await fetch(`https://router.project-osrm.org/route/v1/driving/${T.originLon},${T.originLat};${+g[0].lon},${+g[0].lat}?overview=false`).then(r=>r.json());
     if(seq!==zipSeq) return;
     if(!d.routes||!d.routes.length) throw new Error('no route');
-    const route=d.routes[0], miles=Math.ceil(route.distance/1609.34);
-    if(route.duration>T.maxDriveSec){ Q.travelFee=0; Q.travelMiles=0; note.className='tnote out'; note.textContent='That area is outside our service range right now.'; }
-    else if(miles>T.freeMiles){ Q.travelMiles=miles; Q.travelFee=Math.ceil((miles*T.perMile)/5)*5; note.className='tnote fee'; note.textContent=`About ${miles} miles away, so a ${fmt(Q.travelFee)} travel fee is added.`; }
-    else { Q.travelFee=0; Q.travelMiles=0; note.className='tnote ok'; note.textContent='✓ Travel is included for this area.'; }
+    const route=d.routes[0], miles=Math.ceil(route.distance/1609.34), fee=P.travelFee(miles,zone);
+    Q.travelMiles=fee.mileage?miles:0; Q.travelFee=fee.mileage; Q.travelExt=fee.extended;
+    if(zone==='extended'){ note.className='tnote fee'; note.textContent=`Outside our usual service area (about ${miles} miles away). We can still come, with a ${fmt(T.extendedFee)} extended travel fee${fee.mileage?` plus ${fmt(fee.mileage)} mileage`:''}.`; }
+    else if(fee.mileage){ note.className='tnote fee'; note.textContent=`About ${miles} miles away, so a ${fmt(fee.mileage)} travel fee is added.`; }
+    else { note.className='tnote ok'; note.textContent='✓ Travel is included for this area.'; }
   }catch(err){
     if(seq!==zipSeq) return;
-    Q.travelFee=0; Q.travelMiles=0; note.className='tnote'; note.textContent='Couldn\'t check travel right now. Any travel fee is confirmed when you book.';
+    Q.travelFee=0; Q.travelMiles=0; Q.travelExt=0; note.className='tnote'; note.textContent='Couldn\'t check travel right now. Any travel fee is confirmed when you book.';
   }
   render();
 }

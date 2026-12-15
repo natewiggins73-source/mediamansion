@@ -82,8 +82,15 @@ const FIXED = {
 
 /* Travel */
 const TRAVEL = {
-  originLat:40.0115, originLon:-75.1880,    // East Falls, Philadelphia (neighborhood centre)
-  freeMiles:50, perMile:1.25, maxDriveSec:16200
+  originLat:40.0254, originLon:-75.2235,    // Manayunk, Philadelphia (Main Street)
+  freeMiles:50, perMile:1.25,               // free within 50 driving miles; then $1.25 per one-way mile
+  extendedMiles:40,                         // extended area: up to ~40 miles (about an hour) past the service area
+  extendedFee:150,                          // added on top of the mileage fee in the extended area
+  // Our service area, traced around Harrisburg, York, the upper Chesapeake, southern Delaware,
+  // Cape May, the Jersey Shore, Perth Amboy, Morristown, the Delaware Water Gap and Hazleton. [lat, lon]
+  area:[[40.948,-76.235],[41.027,-75.966],[41.076,-75.676],[41.095,-75.489],[41.068,-75.219],[41.005,-74.908],[40.958,-74.68],[40.887,-74.513],[40.792,-74.451],[40.665,-74.419],[40.585,-74.305],[40.49,-74.222],[40.483,-73.994],[40.443,-73.942],[40.3,-73.931],[40.062,-73.972],[39.824,-74.033],[39.585,-74.115],[39.379,-74.26],[39.204,-74.425],[39.108,-74.57],[38.981,-74.715],[38.886,-74.86],[38.87,-74.984],[38.814,-75.026],[38.798,-75.109],[38.71,-75.295],[38.607,-75.523],[38.63,-75.668],[38.725,-75.834],[38.812,-75.98],[38.82,-76.125],[38.947,-76.208],[39.122,-76.313],[39.201,-76.334],[39.296,-76.251],[39.392,-76.262],[39.503,-76.355],[39.598,-76.407],[39.613,-76.459],[39.709,-76.563],[39.788,-76.688],[39.899,-76.771],[40.057,-76.855],[40.216,-76.917],[40.343,-76.938],[40.423,-76.897],[40.51,-76.835],[40.534,-76.773],[40.709,-76.525],[40.836,-76.359]],
+  // Never served, even in the extended area: New York (100-149), DC and its Maryland/Virginia suburbs.
+  blockedZip:/^(1[0-4]\d|20[0-9]|22[0-3])/
 };
 
 /* Scheduling */
@@ -125,6 +132,35 @@ function hours(h){
   const whole=Math.floor(h), m=Math.round((h-whole)*60);
   return whole+' hr'+(whole>1?'s':'')+(m?' '+m+' min':'');
 }
+/* Where an address falls: 'area' (our service area), 'extended' or 'out'. */
+function inArea(lat, lon){
+  const a=TRAVEL.area; let inside=false;
+  for(let i=0,j=a.length-1;i<a.length;j=i++){
+    const [yi,xi]=a[i], [yj,xj]=a[j];
+    if((yi>lat)!==(yj>lat) && lon < (xj-xi)*(lat-yi)/(yj-yi)+xi) inside=!inside;
+  }
+  return inside;
+}
+function milesOutside(lat, lon){            // straight-line miles to the edge of the service area
+  const a=TRAVEL.area, k=Math.cos(lat*Math.PI/180)*69.17, m=69;
+  let best=Infinity;
+  for(let i=0,j=a.length-1;i<a.length;j=i++){
+    const ax=a[j][1]*k, ay=a[j][0]*m, bx=a[i][1]*k, by=a[i][0]*m, px=lon*k, py=lat*m;
+    const dx=bx-ax, dy=by-ay, t=Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy||1)));
+    best=Math.min(best, Math.hypot(px-ax-t*dx, py-ay-t*dy));
+  }
+  return best;
+}
+function travelZone(lat, lon, zip){
+  if(zip && TRAVEL.blockedZip.test(String(zip))) return 'out';
+  if(inArea(lat, lon)) return 'area';
+  return milesOutside(lat, lon) <= TRAVEL.extendedMiles ? 'extended' : 'out';
+}
+/* Travel fee for a one-way driving distance in a zone. */
+function travelFee(miles, zone){
+  const mileage = miles>TRAVEL.freeMiles ? Math.ceil((miles*TRAVEL.perMile)/5)*5 : 0;
+  return { mileage, extended: zone==='extended' ? TRAVEL.extendedFee : 0 };
+}
 function visitText(v){
   return v[0]===v[1] ? 'about '+hours(v[0]) : hours(v[0])+' to '+hours(v[1]);
 }
@@ -132,6 +168,7 @@ function visitText(v){
 window.MM_PRICING = {
   SCAN, SCAN_MAX, VIDEO, REEL_BOTH_FORMATS, FILE_TIERS, CAD, BIM,
   SKETCH_TIERS, SKETCH, FLAT, FIXED, TRAVEL, HOURS,
-  scanTier, tieredRange, videoTier, money, range, hours, visitText
+  scanTier, tieredRange, videoTier, money, range, hours, visitText,
+  inArea, milesOutside, travelZone, travelFee
 };
 })();
