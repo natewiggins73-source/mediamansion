@@ -87,7 +87,7 @@ footer a:hover{color:var(--gold-dk)}
 <header>
   <div class="wrap">
     <a href="/" aria-label="Media Mansion home"><img src="/img/logo-media-mansion-header.webp" width="320" height="155" alt="Media Mansion"></a>
-    <a class="help" href="tel:+12153157904">Questions?<b>(215) 315-7904</b></a>
+    <a class="help" href="sms:+12153157904">Questions? Text<b>(215) 315-7904</b></a>
   </div>
 </header>
 <main>
@@ -98,7 +98,7 @@ footer a:hover{color:var(--gold-dk)}
 <footer>
   <div class="wrap">
     <span>&copy; <span id="yr"></span> Media Mansion &middot; Philadelphia</span>
-    <span><a href="tel:+12153157904">(215) 315-7904</a> &middot; <a href="mailto:hello@mediamansion.com">hello@mediamansion.com</a></span>
+    <span>Text <a href="sms:+12153157904">(215) 315-7904</a> &middot; <a href="mailto:hello@mediamansion.com">hello@mediamansion.com</a></span>
   </div>
 </footer>
 <script>
@@ -108,7 +108,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 const q = new URLSearchParams(location.search);
 const B = q.get('b') || '', K = q.get('k') || '';
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CONTACT = 'call <a href="tel:+12153157904">(215)&nbsp;315-7904</a> or email <a href="mailto:hello@mediamansion.com">hello@mediamansion.com</a>';
+const CONTACT = 'text <a href="sms:+12153157904">(215)&nbsp;315-7904</a> or email <a href="mailto:hello@mediamansion.com">hello@mediamansion.com</a>';
 let info = null, slots = null, pick = null, busy = false;
 
 const get = params => fetch(`${API}?${new URLSearchParams(params)}`, { referrerPolicy: 'no-referrer' }).then(r => r.json());

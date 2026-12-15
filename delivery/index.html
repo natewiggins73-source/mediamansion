@@ -156,7 +156,7 @@ footer a:hover{color:var(--gold)}
 <footer>
   <div class="wrap">
     <span>&copy; <span id="yr"></span> Media Mansion &middot; Philadelphia</span>
-    <span><a href="tel:+12153157904">(215) 315-7904</a> &middot; <a href="mailto:hello@mediamansion.com">hello@mediamansion.com</a></span>
+    <span>Text <a href="sms:+12153157904">(215) 315-7904</a> &middot; <a href="mailto:hello@mediamansion.com">hello@mediamansion.com</a></span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
@@ -248,7 +248,7 @@ function expired(d){
   document.title = 'Files expired | Media Mansion';
   showStatus('These files have expired',
     `For your privacy, delivery links only stay active for a limited time${d && d.expired ? `, and this one closed on ${esc(d.expired)}` : ''}. If you think this is a mistake, or you need a little more time, we&rsquo;re happy to help.`,
-    `<div class="btns"><a class="btn" href="mailto:${MAIL}?subject=${encodeURIComponent('Delivery link ' + code)}">Email us</a><a class="btn ghost" href="tel:+12153157904">(215) 315-7904</a></div>`);
+    `<div class="btns"><a class="btn" href="mailto:${MAIL}?subject=${encodeURIComponent('Delivery link ' + code)}">Email us</a><a class="btn ghost" href="sms:+12153157904">Text (215) 315-7904</a></div>`);
 }
 function failed(){
   showStatus('Something went wrong', `We couldn&rsquo;t open your delivery just now. Please refresh in a minute, or email ${mailLink('Delivery link ' + code)}.`);
@@ -269,7 +269,7 @@ function showGate(){
         <button class="btn" type="submit" id="go">Open delivery</button>
         <div class="err" id="err" role="alert"></div>
       </form>
-      <p class="help-line">Can&rsquo;t find it? ${mailLink('Password for delivery ' + code, 'Email us')} or call <a href="tel:+12153157904">(215)&nbsp;315-7904</a>.</p>
+      <p class="help-line">Can&rsquo;t find it? ${mailLink('Password for delivery ' + code, 'Email us')} or text <a href="sms:+12153157904">(215)&nbsp;315-7904</a>.</p>
     </div>`;
   const pw = document.getElementById('pw');
   document.getElementById('peek').onclick = e => {
