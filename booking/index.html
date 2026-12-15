@@ -255,6 +255,8 @@ h1,h2,h3,.display{font-family:var(--display);font-weight:400;text-transform:uppe
 .travel-note{margin-top:14px;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;background:var(--cream);font-size:14px;color:var(--taupe);line-height:1.55}
 .travel-note.fee{border-color:var(--gold-line);background:var(--gold-tint);color:var(--gold-dk);font-weight:600}
 .travel-note.out{border-color:var(--red);background:var(--red-bg);color:var(--red);font-weight:600}
+.travel-note.ext{border-color:var(--gold-line);background:var(--gold-tint);color:var(--ink);font-weight:400}
+.travel-note.ext strong{display:block;color:var(--gold-dk);font-size:15px;margin-bottom:4px}
 .notify-wrap{margin-top:10px;font-size:13.5px;display:flex;gap:9px;align-items:flex-start;font-weight:400;color:var(--ink)}
 .notify-wrap input{width:16px;height:16px;accent-color:var(--gold-dk);margin-top:2px;flex-shrink:0}
 
@@ -551,7 +553,11 @@ h1,h2,h3,.display{font-family:var(--display);font-weight:400;text-transform:uppe
     <div class="map-note" id="map-note">If the pin looks off, add a note for the technician on the Contact &amp; Access step.</div>
     <div id="map-na" style="display:none;font-size:13px;color:var(--taupe);margin-top:10px;font-style:italic">Map preview unavailable. That's fine, it doesn't affect your booking.</div>
 
-    <div class="travel-note" id="travel-note">Travel is included within 50 miles of our East Falls, Philadelphia base. If the address is farther, a travel fee is calculated automatically and shown here and on your invoice.</div>
+    <div class="travel-note" id="travel-note">Travel is included within 50 driving miles of our Manayunk, Philadelphia base. Farther out in our service area, a travel fee is calculated automatically and shown here and on your invoice.</div>
+    <div id="travel-ext-wrap" class="notify-wrap" style="display:none">
+      <input type="checkbox" id="travel-ext-cb"><label for="travel-ext-cb">I understand this address is outside our usual service area and the extended travel fee applies.</label>
+    </div>
+    <div class="fe" id="travel-ext-err">Please confirm the extended travel fee to continue.</div>
     <div id="travel-notify-wrap" class="notify-wrap" style="display:none">
       <input type="checkbox" id="travel-notify-cb"><label for="travel-notify-cb">Notify me if Media Mansion expands to cover this area.</label>
     </div>
@@ -1052,7 +1058,7 @@ h1,h2,h3,.display{font-family:var(--display);font-weight:400;text-transform:uppe
       <h4>Payment</h4>
       <p>Nothing is charged when you submit this form. Payment is collected on the day of the appointment or shortly after, and always before final deliverables are released. Your invoice is sent within 24 hours of the completed appointment, with applicable sales tax.</p>
       <h4>Travel</h4>
-      <p>Travel is included for properties within 50 miles of our East Falls, Philadelphia base. Beyond 50 miles, a travel fee of $1.25 per one-way mile is calculated automatically from the property address and appears on your order summary and invoice.</p>
+      <p>Travel is included for properties within 50 driving miles of our Manayunk, Philadelphia base. Elsewhere in our service area, a travel fee of $1.25 per one-way mile beyond the first 50 applies. Properties up to about an hour outside our service area carry an additional $150 extended travel fee. Both are calculated automatically from the property address and appear on your order summary and invoice. We do not travel to New York or the Washington, DC area.</p>
       <h4>Weather</h4>
       <p>Outdoor capture may be rescheduled when weather makes a quality capture impractical. We will coordinate a replacement date with you, and no rescheduling fee applies in that case.</p>
       <h4>Custom quotes</h4>
@@ -1098,7 +1104,7 @@ const S = {
   fp:false, cad:false, bim:false, e57:false, matterpak:false, trueplan:false, sketch:false, pireport:false,
   gsv:false, vdusk:false, vduskQty:1, staging:null, stagingQty:1, videdit:null, mkt:null,
   gift:false, rush:false, holiday:false, aerial:false,
-  travelMiles:0, travelFee:0, travelTimeSec:null, travelNotify:false, outOfRange:false,
+  travelMiles:0, travelFee:0, travelExt:0, travelZone:'', travelExtOk:false, travelTimeSec:null, travelNotify:false, outOfRange:false,
   site:'me', there:'', billing:'same', recipient:'me',
   slot:null, calMode: CAL_API ? 'live' : 'manual', slotsKey:'', slotData:null
 };
@@ -1217,33 +1223,36 @@ function showPin(lat,lon,label){
   checkTravelFee(lat,lon);
 }
 const T = P.TRAVEL;
-function calcTravelFeeAmount(miles){ return Math.ceil((miles*T.perMile)/5)*5; }
 function fmtDrive(sec){ const m=Math.round(sec/60); return m<60 ? m+' min' : Math.floor(m/60)+' hr '+(m%60)+' min'; }
+let travelSeq=0;
 function checkTravelFee(lat,lon){
+  const seq=++travelSeq, zone=P.travelZone(lat,lon,$('zip').value.trim());
+  const note=$('travel-note'), nw=$('travel-notify-wrap'), xw=$('travel-ext-wrap');
+  const set=(cls,html,notify,ext)=>{ note.className='travel-note'+(cls?' '+cls:''); note.innerHTML=html; nw.style.display=notify?'flex':'none'; xw.style.display=ext?'flex':'none'; if(!ext){ $('travel-ext-err').classList.remove('show'); S.travelExtOk=false; $('travel-ext-cb').checked=false; } };
+  S.travelZone=zone; S.outOfRange = zone==='out';
+  if(S.outOfRange){
+    S.travelMiles=0; S.travelFee=0; S.travelExt=0;
+    set('out',"This address is outside our service area. We cover Greater Philadelphia, most of New Jersey, Delaware and central Pennsylvania out to Harrisburg.",true,false);
+    render(); return;
+  }
   fetch(`https://router.project-osrm.org/route/v1/driving/${T.originLon},${T.originLat};${lon},${lat}?overview=false`)
     .then(r=>r.json()).then(data=>{
-      if(!data.routes||!data.routes.length) return;
-      const route=data.routes[0], miles=Math.ceil(route.distance/1609.34);
+      if(seq!==travelSeq || !data.routes||!data.routes.length) return;
+      const route=data.routes[0], miles=Math.ceil(route.distance/1609.34), fee=P.travelFee(miles,zone);
       S.travelTimeSec=route.duration;
-      const note=$('travel-note'), nw=$('travel-notify-wrap');
-      S.outOfRange = route.duration>T.maxDriveSec;
-      if(S.outOfRange){
-        S.travelMiles=0; S.travelFee=0; note.className='travel-note out';
-        note.textContent="This address is outside our service range right now. We're always expanding, so check back soon.";
-        nw.style.display='flex';
-      } else if(miles>T.freeMiles){
-        S.travelMiles=miles; S.travelFee=calcTravelFeeAmount(miles); note.className='travel-note fee';
-        note.textContent=`Travel fee +${fmt(S.travelFee)}: this address is beyond our included service area. It's added to your order summary and invoice.`;
-        nw.style.display='none';
+      S.travelMiles=fee.mileage?miles:0; S.travelFee=fee.mileage; S.travelExt=fee.extended;
+      if(zone==='extended'){
+        set('ext',`<strong>Extended travel area: +${fmt(fee.mileage+fee.extended)}</strong>This address is about ${miles} miles away, outside our usual service area. We can still come out, with a ${fmt(P.TRAVEL.extendedFee)} extended travel fee${fee.mileage?` plus ${fmt(fee.mileage)} mileage`:''}. Both are added to your order summary and invoice.`,false,true);
+      } else if(fee.mileage){
+        set('fee',`Travel fee +${fmt(fee.mileage)}: this address is about ${miles} miles away, beyond the 50 miles we include. It's added to your order summary and invoice.`,false,false);
       } else {
-        S.travelMiles=0; S.travelFee=0; note.className='travel-note';
-        note.textContent='✓ Travel included. This address is within our service area.';
-        nw.style.display='none';
+        set('','✓ Travel included. This address is within our service area.',false,false);
       }
       render();
     }).catch(err=>console.error('Travel check failed:',err));
 }
 $('travel-notify-cb').addEventListener('change',function(){ S.travelNotify=this.checked; });
+$('travel-ext-cb').addEventListener('change',function(){ S.travelExtOk=this.checked; if(this.checked) $('travel-ext-err').classList.remove('show'); });
 let geoTimer=null;
 function geocodeAndPin(){
   const a=$('addr1').value.trim(), c=$('city').value.trim(), st=$('state').value, z=$('zip').value.trim();
@@ -1374,6 +1383,7 @@ function calcOrder(){
   if(S.rush) lines.push({n:'Rush delivery', lo:P.FIXED.rush, hi:P.FIXED.rush});
   if(S.holiday) lines.push({n:'Holiday booking', lo:P.FIXED.holiday, hi:P.FIXED.holiday});
   if(S.travelFee>0) lines.push({n:`Travel (${S.travelMiles} mi one-way)`, lo:S.travelFee, hi:S.travelFee});
+  if(S.travelExt>0) lines.push({n:'Extended travel area', lo:S.travelExt, hi:S.travelExt});
   const lo=lines.reduce((s,l)=>s+l.lo,0), hi=lines.reduce((s,l)=>s+l.hi,0);
   return {lines, lo:Math.round(lo*100)/100, hi:Math.round(hi*100)/100, custom, hasFiles:lines.some(l=>l.file&&l.lo>0)};
 }
@@ -1579,7 +1589,8 @@ function validateStep(n){
     e.push(v(!!S.ptype,$('ptype-group'),'ptype-err','Please choose residential or commercial.'));
     e.push(v(S.sqft>=100,$('sqft'),'sqft-err','Please enter the approximate square footage.'));
     e.push(v(!!S.purpose && (S.purpose!=='Other'||$('purpose-other').value.trim()),$('purpose-group'),'purpose-err','Please tell us what the scan is for.'));
-    if(!e.some(Boolean) && S.outOfRange) e.push({el:$('travel-note'),msg:"That address is outside our service area right now."});
+    if(!e.some(Boolean) && S.outOfRange) e.push({el:$('travel-note'),msg:"That address is outside our service area."});
+    if(!e.some(Boolean) && S.travelExt>0 && !S.travelExtOk){ $('travel-ext-err').classList.add('show'); e.push({el:$('travel-ext-wrap'),msg:'Please confirm the extended travel fee.'}); }
   }
   if(n===2){
     if(S.reel) e.push(v(!!S.reelFmt,$('reel-fmt'),'reel-fmt-err','Please choose a format for the reel.'));
@@ -1661,8 +1672,9 @@ function buildEmail(cal){
     ? `${$('bill-name').value.trim()} <${$('bill-email').value.trim()}>${$('bill-company').value.trim()?', '+$('bill-company').value.trim():''}${$('bill-po').value.trim()?', PO/Ref '+$('bill-po').value.trim():''}`
     : 'Same as client';
   const recipient = S.recipient==='other' ? `${$('rec-name').value.trim()} <${$('rec-email').value.trim()}>` : 'Client';
-  const travel = S.travelFee>0 ? `${S.travelMiles} mi one-way, ~${fmtDrive(S.travelTimeSec)}, ${fmt(S.travelFee)} fee`
-    : (S.travelTimeSec!=null ? `Within free zone (~${fmtDrive(S.travelTimeSec)} drive)` : 'Not calculated');
+  const travel = (S.travelExt>0 ? `*** EXTENDED AREA (outside the usual service area), +${fmt(S.travelExt)} *** ` : '') +
+    (S.travelFee>0 ? `${S.travelMiles} mi one-way, ~${fmtDrive(S.travelTimeSec)}, ${fmt(S.travelFee)} mileage fee`
+    : (S.travelTimeSec!=null ? `No mileage fee (~${fmtDrive(S.travelTimeSec)} drive)` : 'Not calculated'));
   const camera = /Listing/.test(S.purpose) ? 'Listing / marketing: photo height' : (S.purpose==='Other' ? 'Other: check notes' : 'Measurement / documentation: standard height');
   const urgent = cal.status!=='added';
   const subject = (urgent?'URGENT: block this off · ':'')+`New scan booking · ${name} · ${$('addr1').value.trim()}`;
